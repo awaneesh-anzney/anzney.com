@@ -1,69 +1,233 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import {
+  HOME_FAQS,
+  SERVICES_OVERVIEW,
+  SITE_INFO,
+  WHY_CHOOSE_US,
+} from "@/data/site-data";
+import { buildFAQSchema, buildPageMetadata, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { Hero } from "@/components/Hero";
+import { ClientLogos } from "@/components/ClientLogos";
+import { SectionHeading } from "@/components/SectionHeading";
+import { ServiceCard } from "@/components/ServiceCard";
+import { FeatureCard } from "@/components/FeatureCard";
+import { ProcessSteps } from "@/components/ProcessSteps";
+import { StatsCounter } from "@/components/StatsCounter";
+import { TestimonialCarousel } from "@/components/TestimonialCarousel";
+import { FAQAccordion } from "@/components/FAQAccordion";
+import { CTABanner } from "@/components/CTABanner";
+import { MotionSection } from "@/components/MotionSection";
 
-export default function Home() {
+export const metadata: Metadata = buildPageMetadata({
+  title: "Anzney Technovation | AI-First IT & Web Solutions",
+  description:
+    "Web development, dedicated developers, DevOps, and digital marketing for global enterprises in India, Saudi Arabia, and the UAE.",
+  path: "/",
+  keywords: [
+    "Anzney Technovation",
+    "Web Development Company India UAE Saudi Arabia",
+    "Dedicated Developers",
+    "DevOps Services",
+    "Digital Marketing Agency",
+    "AI Software Engineering",
+  ],
+  includeHreflang: true,
+});
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_INFO.name,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/logo.svg`,
+  description:
+    "Global IT engineering partner providing web development, dedicated developers, DevOps, AI automation, and digital marketing across India, Saudi Arabia, and the UAE.",
+  areaServed: ["India", "United Arab Emirates", "Saudi Arabia", "Worldwide"],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: SITE_INFO.email,
+      telephone: SITE_INFO.phone,
+      availableLanguage: ["English", "Arabic", "Hindi"],
+    },
+  ],
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE_INFO.name,
+  url: SITE_URL,
+  image: `${SITE_URL}/images/hero.webp`,
+  telephone: SITE_INFO.phone,
+  email: SITE_INFO.email,
+  priceRange: "$$$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "[ADDRESS]",
+    addressLocality: "Bengaluru / Dubai / Riyadh",
+    addressCountry: "IN",
+  },
+  areaServed: [
+    { "@type": "Country", name: "India" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "Country", name: "Saudi Arabia" },
+  ],
+};
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={localBusinessSchema} />
+      <JsonLd data={buildFAQSchema(HOME_FAQS)} />
+
+      {/* 1. Hero */}
+      <Hero />
+
+      {/* 2. Trusted-by Client Logos */}
+      <ClientLogos />
+
+      {/* 3. Services Overview Grid (6 cards) */}
+      <section
+        aria-labelledby="services-overview-heading"
+        className="section-padding bg-background"
+      >
+        <div className="container-main">
+          <SectionHeading
+            id="services-overview-heading"
+            eyebrow="Our Capabilities"
+            title="Engineering & Growth Services Built for Modern Enterprises"
+            accentWord="Modern"
+            description="From custom Next.js platforms and embedded engineering pods to resilient DevOps and conversion-focused marketing."
+          />
+
+          <MotionSection className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES_OVERVIEW.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </MotionSection>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-brand-dark transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <span>View detailed capabilities &amp; tech stack</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Why Choose Us (4 features) */}
+      <section
+        aria-labelledby="why-choose-heading"
+        className="section-padding border-y border-border bg-surface-soft"
+      >
+        <div className="container-main">
+          <SectionHeading
+            id="why-choose-heading"
+            eyebrow="Why Anzney Technovation"
+            title="Designed for Long-Term Velocity, Not Short-Term Fixes"
+            accentWord="Long-Term"
+            description="Clients in India, the UAE, and Saudi Arabia rely on us when architectural quality and predictable delivery matter."
+          />
+
+          <MotionSection className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_CHOOSE_US.map((feature) => (
+              <FeatureCard
+                key={feature.title}
+                title={feature.title}
+                description={feature.description}
+                iconName={feature.iconName}
+              />
+            ))}
+          </MotionSection>
+        </div>
+      </section>
+
+      {/* 5. Process / Workflow Steps */}
+      <section
+        aria-labelledby="process-heading"
+        className="section-padding bg-background"
+      >
+        <div className="container-main">
+          <SectionHeading
+            id="process-heading"
+            eyebrow="Delivery Process"
+            title="Five Clear Stages From Idea to Resilient Production"
+            accentWord="Resilient"
+            description="Every engagement follows a disciplined, transparent engineering lifecycle with weekly working software."
+          />
+          <ProcessSteps />
+        </div>
+      </section>
+
+      {/* 6. Stats Counter Section */}
+      <section
+        aria-labelledby="stats-heading"
+        className="section-padding bg-dark-surface text-white"
+      >
+        <div className="container-main">
+          <div className="mb-10 max-w-2xl">
+            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-heading text-xs font-semibold uppercase tracking-wider text-brand-light">
+              Proven Impact
+            </span>
+            <h2
+              id="stats-heading"
+              className="mt-3 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Measurable Outcomes Across{" "}
+              <span className="text-brand">Three Regions</span>
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-white/75">
+              Consistent delivery metrics backed by senior leadership, automated
+              QA, and dedicated regional account support.
+            </p>
+          </div>
+          <StatsCounter />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 7. Testimonials Carousel */}
+      <section
+        aria-labelledby="testimonials-heading"
+        className="section-padding bg-surface-soft"
+      >
+        <div className="container-main">
+          <SectionHeading
+            id="testimonials-heading"
+            eyebrow="Client Stories"
+            title="What Technology Leaders Say About Working With Us"
+            accentWord="Technology Leaders"
+          />
+          <TestimonialCarousel />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 8. FAQ Accordion */}
+      <section
+        aria-labelledby="home-faq-heading"
+        className="section-padding border-t border-border bg-background"
+      >
+        <div className="container-main max-w-4xl">
+          <SectionHeading
+            id="home-faq-heading"
+            eyebrow="Frequently Asked Questions"
+            title="Everything You Need to Know Before Kickoff"
+            accentWord="Kickoff"
+          />
+          <FAQAccordion items={HOME_FAQS} />
+        </div>
+      </section>
+
+      {/* 9. Final CTA Banner */}
+      <CTABanner />
+    </>
   );
 }

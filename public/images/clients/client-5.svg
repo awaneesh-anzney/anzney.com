@@ -1,0 +1,5 @@
+<svg width="160" height="40" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M7 20C7 14.5 11.5 10 17 10C22.5 10 27 14.5 27 20" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M11 26H23" stroke="#F97316" stroke-width="2.5" stroke-linecap="round" />
+  <text x="35" y="25" font-family="Poppins, system-ui, sans-serif" font-size="14" font-weight="700" fill="#475569">[CLIENT_05]</text>
+</svg>

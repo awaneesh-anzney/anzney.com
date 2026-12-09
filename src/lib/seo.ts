@@ -46,7 +46,7 @@ export function buildPageMetadata({
       description,
       images: [
         {
-          url: "/images/hero-visual.jpg",
+          url: "/images/hero-visual.png",
           width: 1200,
           height: 900,
           alt: `${SITE_NAME} — ${title}`,
@@ -57,7 +57,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/hero-visual.jpg"],
+      images: ["/images/hero-visual.png"],
     },
   };
 }

@@ -3,8 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Cpu, Layers, Sparkles } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Cpu,
+  Globe,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 interface HeroProps {
   headline?: string;
@@ -17,18 +24,36 @@ interface HeroProps {
 }
 
 const HIGHLIGHT_BADGES = [
-  { label: "AI-Powered Technology", icon: Cpu },
-  { label: "Innovative Solutions", icon: Sparkles },
-  { label: "Future-Ready Services", icon: Layers },
+  {
+    label: "AI-Powered Technology",
+    sublabel: "RAG & LLM Copilots",
+    icon: Cpu,
+  },
+  {
+    label: "Innovative Solutions",
+    sublabel: "Next.js & Cloud SaaS",
+    icon: Sparkles,
+  },
+  {
+    label: "Future-Ready Services",
+    sublabel: "DevOps & Growth Pods",
+    icon: Layers,
+  },
+];
+
+const HERO_PROOF_METRICS = [
+  { value: "5–7 Days", label: "Developer Onboarding" },
+  { value: "99.9%", label: "Cloud Uptime SLA" },
+  { value: "3 Regions", label: "India • UAE • KSA" },
 ];
 
 export function Hero({
   headline = "Anzney Technovation",
   subtitle = "Innovating the Future with AI",
-  description = "We build resilient web platforms, embed dedicated software engineering pods, automate cloud DevOps, and drive measurable digital growth for enterprises across India, Saudi Arabia, the UAE, and worldwide.",
+  description = "We architect high-speed web platforms, embed senior dedicated developers, automate resilient DevOps pipelines, and accelerate digital growth for ambitious enterprises across India, Saudi Arabia, the UAE, and worldwide.",
   primaryCtaLabel = "Explore Our Solutions",
   primaryCtaHref = "/services",
-  secondaryCtaLabel = "Start a Project",
+  secondaryCtaLabel = "Book a Discovery Call",
   secondaryCtaHref = "/contact",
 }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -46,24 +71,39 @@ export function Hero({
     : {
         initial: { opacity: 0, y: 16 },
         animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const },
+        transition: {
+          duration: 0.5,
+          delay: 0.08,
+          ease: [0.22, 1, 0.36, 1] as const,
+        },
       };
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="flex min-h-[85svh] w-full items-center overflow-hidden border-b border-border bg-surface-soft bg-tech-grid py-8 sm:py-10 lg:py-12"
+      className="relative flex min-h-[85svh] w-full items-center overflow-hidden border-b border-border bg-surface-soft bg-tech-grid py-8 sm:py-10 lg:py-12"
     >
-      <div className="container-main">
+      {/* Subtle warm editorial spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-brand-light/45 blur-3xl"
+      />
+
+      <div className="container-main relative z-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Brand Copy, CTAs & Highlights */}
+          {/* Left Column: Brand Copy, CTAs, Proof Metrics & Highlights */}
           <motion.div
             {...leftMotionProps}
             className="flex flex-col items-start gap-4 text-left sm:gap-5 lg:col-span-6"
           >
-            <Badge variant="default" className="max-w-full">
-              Serving India &bull; UAE &bull; Saudi Arabia &amp; Global Teams
-            </Badge>
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-background px-3.5 py-1.5 text-xs font-semibold text-heading shadow-2xs">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-brand"
+              />
+              <Globe className="size-3.5 text-brand" aria-hidden="true" />
+              <span>Trusted Delivery: India &bull; UAE &bull; Saudi Arabia</span>
+            </div>
 
             <div>
               <h1
@@ -98,52 +138,94 @@ export function Hero({
               </Link>
             </div>
 
+            {/* Compact Proof Metrics */}
+            <div className="grid w-full grid-cols-3 gap-3 border-y border-border/80 py-3.5 sm:max-w-lg">
+              {HERO_PROOF_METRICS.map((metric) => (
+                <div key={metric.label} className="min-w-0">
+                  <p className="font-heading text-base font-extrabold text-heading sm:text-lg">
+                    {metric.value}
+                  </p>
+                  <p className="text-[11px] font-medium text-muted-text sm:text-xs">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
             {/* 3 Highlight Badges */}
-            <div className="grid w-full grid-cols-1 gap-3 pt-1 sm:grid-cols-3">
+            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
               {HIGHLIGHT_BADGES.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.label}
-                    className="flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-background px-3 py-2.5 text-xs font-semibold text-heading shadow-2xs"
+                    className="flex min-h-[52px] items-center gap-2.5 rounded-xl border border-border bg-background/95 px-3 py-2.5 shadow-2xs transition-colors hover:border-brand/35"
                   >
-                    <Icon
-                      className="size-4 shrink-0 text-brand"
-                      aria-hidden="true"
-                    />
-                    <span>{item.label}</span>
+                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-light text-brand-dark">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-heading text-xs font-bold text-heading">
+                        {item.label}
+                      </p>
+                      <p className="truncate text-[11px] text-muted-text">
+                        {item.sublabel}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </motion.div>
 
-          {/* Right Column: Relevant Isometric Tech Illustration */}
+          {/* Right Column: Layered Modern Tech Showcase */}
           <motion.div {...rightMotionProps} className="lg:col-span-6">
-            <div className="rounded-2xl border border-border bg-background p-2.5 shadow-lg sm:p-3.5">
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface-soft">
+            <div className="rounded-3xl border border-border bg-background p-3 shadow-xl sm:p-4">
+              {/* Sleek window header strip */}
+              <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl bg-surface-soft px-3.5 py-2.5">
+                <div className="flex items-center gap-2">
+                  <Image
+                    src="/anzney-logo-square-512.png"
+                    alt="Anzney Technovation emblem"
+                    width={512}
+                    height={512}
+                    sizes="28px"
+                    className="size-7 rounded-lg object-cover"
+                  />
+                  <span className="font-heading text-xs font-bold text-heading sm:text-sm">
+                    Anzney Engineering Cloud
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full border border-brand/20 bg-brand-light px-2.5 py-1 text-[11px] font-semibold text-brand-dark">
+                  <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>Enterprise Ready</span>
+                </span>
+              </div>
+
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-surface-soft">
                 <Image
-                  src="/images/hero-visual.jpg"
-                  alt="Illustration of Anzney Technovation cloud architecture, full-stack code, AI neural network, and digital analytics"
+                  src="/images/hero-visual.png"
+                  alt="Anzney Technovation cloud infrastructure, full-stack code, AI neural network, and digital analytics platform"
                   width={1200}
                   height={900}
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="h-full w-full rounded-xl object-cover"
+                  className="h-full w-full rounded-2xl object-cover"
                 />
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-soft px-4 py-3">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-heading sm:text-sm">
-                  <span>India (IST)</span>
-                  <span aria-hidden="true" className="text-border">&bull;</span>
-                  <span>UAE (GST)</span>
-                  <span aria-hidden="true" className="text-border">&bull;</span>
-                  <span>Saudi Arabia (AST)</span>
+              {/* Bottom capability & regional alignment bar */}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-dark-surface px-4 py-3 text-white">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-white/90 sm:text-sm">
+                  <span>IST (India)</span>
+                  <span aria-hidden="true" className="text-white/40">&bull;</span>
+                  <span>GST (UAE)</span>
+                  <span aria-hidden="true" className="text-white/40">&bull;</span>
+                  <span>AST (KSA)</span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand-dark">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
                   <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span>99.9% Uptime SLA</span>
+                  <span>100% IP Ownership</span>
                 </span>
               </div>
             </div>

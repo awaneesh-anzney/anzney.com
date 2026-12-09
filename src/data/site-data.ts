@@ -94,39 +94,39 @@ export const NAV_ITEMS: NavItem[] = [
 export const CLIENT_LOGOS = [
   {
     name: "[CLIENT_01]",
-    region: "India",
+    region: "FinTech • India",
     src: "/images/clients/client-1.svg",
-    alt: "Placeholder enterprise client logo 1 (India)",
+    alt: "Placeholder enterprise FinTech client logo (India)",
   },
   {
     name: "[CLIENT_02]",
-    region: "UAE",
+    region: "Procurement • UAE",
     src: "/images/clients/client-2.svg",
-    alt: "Placeholder enterprise client logo 2 (UAE)",
+    alt: "Placeholder enterprise procurement client logo (UAE)",
   },
   {
     name: "[CLIENT_03]",
-    region: "Saudi Arabia",
+    region: "Logistics • KSA",
     src: "/images/clients/client-3.svg",
-    alt: "Placeholder enterprise client logo 3 (Saudi Arabia)",
+    alt: "Placeholder enterprise logistics client logo (Saudi Arabia)",
   },
   {
     name: "[CLIENT_04]",
-    region: "India",
+    region: "HealthTech • India",
     src: "/images/clients/client-4.svg",
-    alt: "Placeholder enterprise client logo 4 (India)",
+    alt: "Placeholder enterprise HealthTech client logo (India)",
   },
   {
     name: "[CLIENT_05]",
-    region: "UAE",
+    region: "Retail • UAE",
     src: "/images/clients/client-5.svg",
-    alt: "Placeholder enterprise client logo 5 (UAE)",
+    alt: "Placeholder enterprise retail client logo (UAE)",
   },
   {
     name: "[CLIENT_06]",
-    region: "Saudi Arabia",
+    region: "Cloud Ops • KSA",
     src: "/images/clients/client-6.svg",
-    alt: "Placeholder enterprise client logo 6 (Saudi Arabia)",
+    alt: "Placeholder enterprise cloud client logo (Saudi Arabia)",
   },
 ];
 
@@ -137,16 +137,16 @@ export const SERVICES_OVERVIEW: ServiceOverviewItem[] = [
     slug: "web-development",
     href: "/services/web-development",
     shortDescription:
-      "Fast, conversion-focused web applications and enterprise portals engineered with Next.js, TypeScript, and resilient APIs.",
+      "Sub-second SaaS applications, B2B customer portals, and bilingual storefronts engineered with Next.js, TypeScript, and clean APIs.",
     highlights: [
-      "Custom SaaS & enterprise platforms",
-      "Core Web Vitals & technical SEO",
-      "Bilingual EN / AR RTL storefronts",
+      "95+ Lighthouse Core Web Vitals targets",
+      "English & Arabic (RTL) localization",
+      "WCAG AA accessibility & technical SEO",
     ],
     iconName: "Code2",
-    image: "/images/services/web-dev.jpg",
+    image: "/images/services/web-dev.png",
     imageAlt: "Web development architecture with responsive UI blocks and cloud API connections",
-    imageNote: "Tech illustration of responsive web UI, code editor, and API cloud nodes (960x640)",
+    imageNote: "Tech PNG illustration of responsive web UI, code editor, and API cloud nodes (960x640)",
   },
   {
     id: "dedicated-developers",
@@ -154,16 +154,16 @@ export const SERVICES_OVERVIEW: ServiceOverviewItem[] = [
     slug: "dedicated-developers",
     href: "/services/dedicated-developers",
     shortDescription:
-      "Pre-vetted full-stack, AI, mobile, and cloud engineers who embed directly into your sprints and time zone.",
+      "Senior full-stack, React, Python/AI, mobile, and cloud engineers who join your Slack, Git repos, and daily sprints within days.",
     highlights: [
-      "IST, GST (UAE) & AST (KSA) overlap",
-      "Flexible pod or individual scaling",
-      "Transparent daily reporting & IP ownership",
+      "Vetted shortlist ready in 5–7 days",
+      "Full IST, GST (UAE) & AST (KSA) overlap",
+      "Zero recruiting fees & 100% IP control",
     ],
     iconName: "Users",
-    image: "/images/services/dedicated-devs.svg",
+    image: "/images/services/dedicated-devs.png",
     imageAlt: "Dedicated software engineering team connected across global time zones",
-    imageNote: "Tech illustration of distributed engineering pods and Git PR workflows (960x640)",
+    imageNote: "Tech PNG illustration of distributed engineering pods and Git PR workflows (960x640)",
   },
   {
     id: "devops",
@@ -171,16 +171,16 @@ export const SERVICES_OVERVIEW: ServiceOverviewItem[] = [
     slug: "devops",
     href: "/services/devops",
     shortDescription:
-      "Automated CI/CD pipelines, Kubernetes orchestration, and zero-downtime cloud infrastructure built for scale.",
+      "Zero-downtime CI/CD automation, Kubernetes clusters, and Terraform Infrastructure as Code across Middle East and global cloud regions.",
     highlights: [
-      "AWS, Azure & GCP infrastructure as code",
-      "24/7 observability & incident automation",
-      "SOC-aligned security & FinOps optimization",
+      "25–40% average cloud spend reduction",
+      "AWS, Azure & GCP regional residency",
+      "24/7 SLO alerting & automated rollbacks",
     ],
     iconName: "CloudCog",
-    image: "/images/services/devops.svg",
+    image: "/images/services/devops.png",
     imageAlt: "Cloud infrastructure CI/CD pipeline and observability telemetry view",
-    imageNote: "Tech illustration of CI/CD pipelines, containers, and cloud observability (960x640)",
+    imageNote: "Tech PNG illustration of CI/CD pipelines, containers, and cloud observability (960x640)",
   },
   {
     id: "digital-marketing",
@@ -188,16 +188,16 @@ export const SERVICES_OVERVIEW: ServiceOverviewItem[] = [
     slug: "digital-marketing",
     href: "/services/digital-marketing",
     shortDescription:
-      "Data-backed SEO, performance campaigns, and conversion optimization tailored for competitive regional and global markets.",
+      "Full-funnel technical SEO, high-intent paid search, and conversion engineering designed to grow qualified B2B and enterprise pipeline.",
     highlights: [
-      "Technical & multilingual regional SEO",
-      "High-intent search & LinkedIn demand gen",
-      "Analytics attribution & CRO experiments",
+      "Bilingual EN / AR regional search SEO",
+      "Google & LinkedIn demand generation",
+      "Server-side GA4 & CRM revenue tracking",
     ],
     iconName: "TrendingUp",
-    image: "/images/services/digital-marketing.jpg",
+    image: "/images/services/digital-marketing.png",
     imageAlt: "Digital marketing analytics, conversion funnel, and global SEO reach",
-    imageNote: "Tech illustration of rising SEO growth charts and conversion funnels (960x640)",
+    imageNote: "Tech PNG illustration of rising SEO growth charts and conversion funnels (960x640)",
   },
   {
     id: "ai-automation",
@@ -205,16 +205,16 @@ export const SERVICES_OVERVIEW: ServiceOverviewItem[] = [
     slug: "ai-automation",
     href: "/services#ai-automation",
     shortDescription:
-      "Practical AI copilots, RAG knowledge assistants, and workflow automation that eliminate manual operational bottlenecks.",
+      "Private enterprise RAG search, support triage copilots, and audited LLM workflows that turn internal data into instant action.",
     highlights: [
-      "Private enterprise LLM & RAG workflows",
-      "Customer support & ops triage agents",
-      "Human-in-the-loop auditability",
+      "Source-cited RAG over docs & ERPs",
+      "Strict RBAC & PII redaction guardrails",
+      "Slack, Teams & web portal connectors",
     ],
     iconName: "Sparkles",
-    image: "/images/services/ai-solutions.svg",
+    image: "/images/services/ai-solutions.png",
     imageAlt: "AI workflow automation interface connecting enterprise knowledge systems",
-    imageNote: "Tech illustration of AI workflow orchestration and RAG pipelines (960x640)",
+    imageNote: "Tech PNG illustration of AI workflow orchestration and RAG pipelines (960x640)",
   },
   {
     id: "cloud-security",
@@ -222,42 +222,42 @@ export const SERVICES_OVERVIEW: ServiceOverviewItem[] = [
     slug: "cloud-security",
     href: "/services#architecture-modernization",
     shortDescription:
-      "Re-platforming legacy systems into modular, API-first architectures without disrupting live customer operations.",
+      "Incremental re-platforming of slow legacy monoliths into modular, API-first architectures with zero disruption to live revenue.",
     highlights: [
-      "Strangler-fig legacy migrations",
+      "Strangler-fig zero-downtime migrations",
       "API gateways & microservices governance",
-      "Automated regression & load testing",
+      "Playwright automated regression suites",
     ],
     iconName: "ShieldCheck",
-    image: "/images/services/cloud-architecture.svg",
+    image: "/images/services/cloud-architecture.png",
     imageAlt: "Enterprise cloud modernization with API gateway and microservices",
-    imageNote: "Tech illustration of API gateway security and modular microservices (960x640)",
+    imageNote: "Tech PNG illustration of API gateway security and modular microservices (960x640)",
   },
 ];
 
 export const WHY_CHOOSE_US = [
   {
-    title: "AI-First Engineering Rigor",
+    title: "Production AI Without the Hype",
     description:
-      "We pair battle-tested software architecture with practical AI automation—delivering measurable speed without sacrificing maintainability.",
+      "We deploy practical RAG copilots and workflow automation with real evaluation metrics, PII guardrails, and clear ROI.",
     iconName: "Sparkles" as const,
   },
   {
-    title: "Cross-Border Delivery Alignment",
+    title: "Aligned to IST, GST & AST Hours",
     description:
-      "With active client partnerships across India, Saudi Arabia, and the UAE, our teams align seamlessly with GST, AST, and IST business hours.",
+      "With active clients across India, the UAE, and Saudi Arabia, our squads join your standups and sprint reviews in real time.",
     iconName: "Globe" as const,
   },
   {
-    title: "Senior-Led Squads, Zero Fluff",
+    title: "Principal-Led Engineering Pods",
     description:
-      "Every engagement is led by senior architects and product engineers—never handed off to unvetted juniors after kickoff.",
+      "Every codebase is guided by senior architects and full-stack leads—never handed off to unvetted juniors after kickoff.",
     iconName: "Award" as const,
   },
   {
-    title: "Security & Predictable Velocity",
+    title: "100% IP & Predictable Velocity",
     description:
-      "Clean code reviews, automated CI/CD gates, and weekly sprint demos give stakeholders full visibility from day one.",
+      "Automated CI/CD quality gates, weekly working demos, and full repository ownership from day one.",
     iconName: "ShieldCheck" as const,
   },
 ];
@@ -267,31 +267,31 @@ export const PROCESS_STEPS = [
     step: "01",
     title: "Discover",
     description:
-      "We audit your business goals, technical debt, compliance needs, and user journeys to define a clear delivery scope.",
+      "Audit business KPIs, existing architecture, compliance boundaries, and user journeys to lock a clear roadmap.",
   },
   {
     step: "02",
     title: "Design",
     description:
-      "Interactive wireframes, accessible design systems, and resilient cloud architecture blueprints signed off before build.",
+      "Craft responsive design systems, interactive prototypes, and resilient cloud blueprints before writing production code.",
   },
   {
     step: "03",
     title: "Develop",
     description:
-      "Iterative two-week sprints with TypeScript, automated testing, and AI-assisted quality checks for rapid, clean execution.",
+      "Ship clean TypeScript and cloud modules in transparent two-week sprints with automated unit and E2E tests.",
   },
   {
     step: "04",
     title: "Deploy",
     description:
-      "Zero-downtime CI/CD releases, container hardening, observability dashboards, and Core Web Vitals verification.",
+      "Execute zero-downtime CI/CD releases with container security scans, edge caching, and Core Web Vitals checks.",
   },
   {
     step: "05",
     title: "Support",
     description:
-      "Proactive SLA monitoring, continuous performance tuning, and dedicated product iteration as your business scales.",
+      "Provide 24/7 observability, SLA-backed incident response, FinOps tuning, and continuous feature evolution.",
   },
 ];
 
@@ -361,27 +361,27 @@ export const HOME_FAQS = [
   {
     question: "Which regions does Anzney Technovation actively serve?",
     answer:
-      "We partner with growth-stage startups and enterprise organizations worldwide, with dedicated client delivery and account coverage across India, Saudi Arabia (Riyadh, Jeddah, Dammam), and the UAE (Dubai, Abu Dhabi).",
+      "We serve growth-stage startups and enterprise teams worldwide, with active delivery coverage and dedicated account alignment across India, the UAE (Dubai, Abu Dhabi), and Saudi Arabia (Riyadh, Jeddah, Dammam).",
   },
   {
     question: "How quickly can we onboard dedicated developers?",
     answer:
-      "Depending on role specialization—such as Next.js, TypeScript, Python/AI, or AWS DevOps—we typically present shortlisted senior engineers within 5 to 7 business days and complete onboarding within two weeks.",
+      "For core stacks such as Next.js, TypeScript, React, Python/AI, and AWS DevOps, we present a vetted shortlist within 5 to 7 business days and complete sprint onboarding within two weeks.",
   },
   {
-    question: "Do you support bilingual English and Arabic (RTL) web applications?",
+    question: "Do you build bilingual English and Arabic (RTL) web applications?",
     answer:
-      "Yes. For clients operating in Saudi Arabia and the UAE, we engineer pixel-accurate English and Arabic RTL experiences with localized SEO, regional payment gateways, and compliant hosting options.",
+      "Yes. For organizations operating in Saudi Arabia and the UAE, we engineer bidirectional EN/AR RTL interfaces with localized URLs, schema SEO, VAT-ready workflows, and regional payment integrations.",
   },
   {
-    question: "How do you integrate AI into existing products safely?",
+    question: "How do you deploy AI into enterprise systems safely?",
     answer:
-      "We focus on practical, auditable AI—such as private RAG document search, automated support routing, and workflow copilots—using strict access controls, prompt evaluation, and data privacy boundaries.",
+      "We focus on auditable AI—private RAG document search, support triage agents, and workflow copilots—enforced with role-based permissions, PII redaction, and source citations.",
   },
   {
-    question: "Who owns the source code and intellectual property?",
+    question: "Who owns the source code and cloud intellectual property?",
     answer:
-      "You retain 100% ownership of all source code, cloud configurations, design files, and documentation created for your engagement from day one.",
+      "You retain 100% ownership of all source code, Terraform/cloud infrastructure definitions, design assets, and documentation from day one.",
   },
 ];
 
@@ -577,7 +577,7 @@ export const SERVICE_DETAILS: Record<
     heroTitle: "High-Performance Web Applications Built to Scale",
     heroSubtitle:
       "From SaaS platforms and B2B portals to bilingual English/Arabic storefronts, we engineer fast, secure, SEO-ready web experiences.",
-    heroImage: "/images/services/web-dev.jpg",
+    heroImage: "/images/services/web-dev.png",
     heroImageAlt: "Anzney Technovation web engineering dashboard and code architecture",
     heroImageNote: "Modern SaaS web app interface displayed on desktop workstation (960x640)",
     benefits: [
@@ -677,7 +677,7 @@ export const SERVICE_DETAILS: Record<
     heroTitle: "Pre-Vetted Engineering Talent Embedded in Your Team",
     heroSubtitle:
       "Scale your product roadmap fast with senior full-stack, AI, mobile, and cloud engineers aligned to your workflows and time zone.",
-    heroImage: "/images/services/dedicated-devs.svg",
+    heroImage: "/images/services/dedicated-devs.png",
     heroImageAlt: "Dedicated Anzney software engineers collaborating remotely",
     heroImageNote: "Software engineers pairing in a clean collaborative workspace (960x640)",
     benefits: [
@@ -777,7 +777,7 @@ export const SERVICE_DETAILS: Record<
     heroTitle: "Automated Infrastructure Built for Uptime and Speed",
     heroSubtitle:
       "Ship daily without deployment anxiety. We design resilient CI/CD pipelines, Infrastructure as Code, and cost-efficient cloud platforms.",
-    heroImage: "/images/services/devops.svg",
+    heroImage: "/images/services/devops.png",
     heroImageAlt: "Cloud DevOps pipeline and observability infrastructure metrics",
     heroImageNote: "Cloud observability dashboard and automated pipeline visualization (960x640)",
     benefits: [
@@ -877,7 +877,7 @@ export const SERVICE_DETAILS: Record<
     heroTitle: "Measurable Organic & Paid Growth That Converts",
     heroSubtitle:
       "Combine technical SEO, high-intent paid acquisition, and conversion engineering to turn search and social traffic into qualified pipeline.",
-    heroImage: "/images/services/digital-marketing.jpg",
+    heroImage: "/images/services/digital-marketing.png",
     heroImageAlt: "Digital growth analytics and SEO performance metrics review",
     heroImageNote: "Editorial analytics screen displaying organic growth and conversion attribution (960x640)",
     benefits: [

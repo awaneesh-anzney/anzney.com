@@ -22,16 +22,17 @@ Placeholder `.webp` and `.svg` files are generated under `public/images/` so eve
 
 | Path | Recommended Size | Description |
 | --- | --- | --- |
-| `public/images/logo.png` | `823x480` (PNG M) | Primary Anzney Technovation transparent orange logo |
-| `public/images/hero-visual.jpg` | `1200x900` | Isometric AI, cloud & web engineering hero illustration |
+| `public/images/logo.png` | `823x480` (PNG) | Primary Anzney Technovation transparent orange logo |
+| `public/images/hero-visual.png` | `1200x900` (PNG) | Isometric AI, cloud & web engineering hero illustration |
+| `public/images/tech-showcase.png` | `1200x900` (PNG) | Architecture, code & telemetry visual showcase |
 | `public/images/about/story.svg` | `1000x750` | Engineering studio & global delivery hub illustration |
 | `public/images/team/member-1.svg` .. `member-4.svg` | `600x720` | Leadership portrait placeholders (replace with real photos) |
-| `public/images/services/web-dev.jpg` | `960x640` | Web engineering UI & API architecture illustration |
-| `public/images/services/dedicated-devs.svg` | `960x640` | Dedicated engineering pod illustration |
-| `public/images/services/devops.svg` | `960x640` | Cloud infrastructure & CI/CD observability illustration |
-| `public/images/services/digital-marketing.jpg` | `960x640` | Growth & technical SEO analytics illustration |
-| `public/images/services/ai-solutions.svg` | `960x640` | AI workflow automation / RAG architecture illustration |
-| `public/images/services/cloud-architecture.svg` | `960x640` | Cloud modernization & microservices illustration |
+| `public/images/services/web-dev.png` | `960x640` (PNG) | Web engineering UI & API architecture illustration |
+| `public/images/services/dedicated-devs.png` | `960x640` (PNG) | Dedicated engineering pod illustration |
+| `public/images/services/devops.png` | `960x640` (PNG) | Cloud infrastructure & CI/CD observability illustration |
+| `public/images/services/digital-marketing.png` | `960x640` (PNG) | Growth & technical SEO analytics illustration |
+| `public/images/services/ai-solutions.png` | `960x640` (PNG) | AI workflow automation / RAG architecture illustration |
+| `public/images/services/cloud-architecture.png` | `960x640` (PNG) | Cloud modernization & microservices illustration |
 | `public/images/products/product-1.svg` .. `product-4.svg` | `960x640` | Product UI preview illustrations |
 | `public/images/contact/map-preview.svg` | `1200x600` | Regional hub corridor graphic (or replace with Google Maps embed) |
 | `public/images/clients/client-1.svg` .. `client-6.svg` | `160x40` (SVG) | Monochrome client logos |

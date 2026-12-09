@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import {
   HOME_FAQS,
@@ -63,7 +64,7 @@ const localBusinessSchema = {
   "@type": "ProfessionalService",
   name: SITE_INFO.name,
   url: SITE_URL,
-  image: `${SITE_URL}/images/hero-visual.jpg`,
+  image: `${SITE_URL}/images/hero-visual.png`,
   telephone: SITE_INFO.phone,
   email: SITE_INFO.email,
   priceRange: "$$$",
@@ -87,13 +88,13 @@ export default function HomePage() {
       <JsonLd data={localBusinessSchema} />
       <JsonLd data={buildFAQSchema(HOME_FAQS)} />
 
-      {/* 1. Hero */}
+      {/* 1. Split Hero with PNG Technology Visual */}
       <Hero />
 
       {/* 2. Trusted-by Client Logos */}
       <ClientLogos />
 
-      {/* 3. Services Overview Grid (6 cards) */}
+      {/* 3. Services Overview Grid (6 PNG-illustrated cards) */}
       <section
         aria-labelledby="services-overview-heading"
         className="section-padding bg-background"
@@ -101,10 +102,10 @@ export default function HomePage() {
         <div className="container-main">
           <SectionHeading
             id="services-overview-heading"
-            eyebrow="Our Capabilities"
-            title="Engineering & Growth Services Built for Modern Enterprises"
-            accentWord="Modern"
-            description="From custom Next.js platforms and embedded engineering pods to resilient DevOps and conversion-focused marketing."
+            eyebrow="Core Capabilities"
+            title="End-to-End Engineering & Growth Solutions"
+            accentWord="Growth"
+            description="Ship faster with custom Next.js web platforms, embedded senior developers, automated DevOps infrastructure, and ROI-driven digital marketing."
           />
 
           <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -125,38 +126,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Why Choose Us (4 features) */}
+      {/* 4. Asymmetric Split: Why Choose Us + PNG Architecture Showcase */}
       <section
         aria-labelledby="why-choose-heading"
         className="section-padding border-y border-border bg-surface-soft"
       >
         <div className="container-main">
-          <SectionHeading
-            id="why-choose-heading"
-            eyebrow="Why Anzney Technovation"
-            title="Designed for Long-Term Velocity, Not Short-Term Fixes"
-            accentWord="Long-Term"
-            description="Clients in India, the UAE, and Saudi Arabia rely on us when architectural quality and predictable delivery matter."
-          />
-
-          <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE_US.map((feature, idx) => (
-              <FeatureCard
-                key={feature.title}
-                title={feature.title}
-                description={feature.description}
-                iconName={feature.iconName}
-                indexLabel={`0${idx + 1}`}
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Editorial + PNG Showcase */}
+            <div className="flex flex-col gap-5 lg:col-span-5">
+              <SectionHeading
+                id="why-choose-heading"
+                eyebrow="The Anzney Advantage"
+                title="Built for Long-Term Velocity, Not Short-Term Patches"
+                accentWord="Long-Term"
+                description="Technology leaders across India, the UAE, and Saudi Arabia rely on Anzney when architectural rigor, security, and sprint predictability matter."
+                align="left"
+                className="mb-0 sm:mb-2"
               />
-            ))}
-          </MotionSection>
+
+              <div className="overflow-hidden rounded-2xl border border-border bg-background p-2.5 shadow-sm">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface-soft">
+                  <Image
+                    src="/images/tech-showcase.png"
+                    alt="Anzney Technovation engineering architecture, telemetry charts, and AI service nodes"
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="h-full w-full rounded-xl object-cover"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Link
+                  href="/about"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm font-heading text-sm font-semibold text-brand-dark transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  <span>Meet our leadership &amp; global hubs</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right 2x2 Feature Cards */}
+            <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+              {WHY_CHOOSE_US.map((feature, idx) => (
+                <FeatureCard
+                  key={feature.title}
+                  title={feature.title}
+                  description={feature.description}
+                  iconName={feature.iconName}
+                  indexLabel={`0${idx + 1}`}
+                />
+              ))}
+            </MotionSection>
+          </div>
         </div>
       </section>
 
-      {/* Technology Ecosystem */}
+      {/* 5. Interactive Technology Ecosystem */}
       <TechStackShowcase />
 
-      {/* 5. Process / Workflow Steps */}
+      {/* 6. Connected Delivery Process */}
       <section
         aria-labelledby="process-heading"
         className="section-padding bg-surface-soft"
@@ -164,22 +197,22 @@ export default function HomePage() {
         <div className="container-main">
           <SectionHeading
             id="process-heading"
-            eyebrow="Delivery Process"
-            title="Five Clear Stages From Idea to Resilient Production"
-            accentWord="Resilient"
-            description="Every engagement follows a disciplined, transparent engineering lifecycle with weekly working software."
+            eyebrow="How We Ship"
+            title="Five Transparent Stages From Discovery to Scale"
+            accentWord="Scale"
+            description="Predictable two-week sprints, automated CI/CD gates, and weekly demos keep every stakeholder aligned."
           />
           <ProcessSteps />
         </div>
       </section>
 
-      {/* 6. Stats Counter Section */}
+      {/* 7. Stats Counter Section */}
       <section
         aria-labelledby="stats-heading"
         className="section-padding bg-dark-surface text-white"
       >
         <div className="container-main">
-          <div className="mb-8 max-w-2xl sm:mb-12">
+          <div className="mb-8 max-w-2xl sm:mb-10">
             <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-heading text-xs font-semibold uppercase tracking-wider text-brand-light">
               Proven Impact
             </span>
@@ -199,7 +232,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Testimonials Carousel */}
+      {/* 8. Testimonials Carousel */}
       <section
         aria-labelledby="testimonials-heading"
         className="section-padding bg-surface-soft"
@@ -215,23 +248,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. FAQ Accordion */}
+      {/* 9. Two-Column Editorial FAQ Split */}
       <section
         aria-labelledby="home-faq-heading"
         className="section-padding border-t border-border bg-background"
       >
-        <div className="container-main max-w-4xl">
-          <SectionHeading
-            id="home-faq-heading"
-            eyebrow="Frequently Asked Questions"
-            title="Everything You Need to Know Before Kickoff"
-            accentWord="Kickoff"
-          />
-          <FAQAccordion items={HOME_FAQS} />
+        <div className="container-main">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col items-start gap-5 lg:col-span-4">
+              <SectionHeading
+                id="home-faq-heading"
+                eyebrow="FAQ"
+                title="Answers Before Kickoff"
+                accentWord="Kickoff"
+                description="Common questions on regional coverage, onboarding speed, Arabic RTL support, and IP ownership."
+                align="left"
+                className="mb-0 sm:mb-2"
+              />
+              <div className="brand-card w-full bg-surface-soft p-5">
+                <p className="font-heading text-sm font-bold text-heading">
+                  Have a specific architecture question?
+                </p>
+                <p className="mt-1 text-sm text-body">
+                  Speak directly with a solution architect across IST, GST, or
+                  AST hours.
+                </p>
+                <Link
+                  href="/contact"
+                  className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 font-heading text-sm font-semibold text-brand-dark hover:text-brand"
+                >
+                  <span>Ask our team</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <FAQAccordion items={HOME_FAQS} />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 9. Final CTA Banner */}
+      {/* 10. Final CTA Banner */}
       <CTABanner />
     </>
   );

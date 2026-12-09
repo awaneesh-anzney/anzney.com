@@ -16,6 +16,8 @@ interface ProcessStepsProps {
   className?: string;
 }
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function ProcessSteps({
   steps = PROCESS_STEPS,
   columns = 5,
@@ -25,10 +27,15 @@ export function ProcessSteps({
 
   return (
     <div className="relative">
-      {/* Desktop horizontal connector track */}
-      <div
+      {/* Desktop animated horizontal connector track */}
+      <motion.div
         aria-hidden="true"
-        className="absolute top-11 right-10 left-10 hidden h-px bg-border lg:block"
+        initial={prefersReducedMotion ? false : { scaleX: 0 }}
+        whileInView={prefersReducedMotion ? undefined : { scaleX: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: EASE }}
+        style={{ transformOrigin: "left center" }}
+        className="absolute top-11 right-10 left-10 hidden h-0.5 bg-gradient-to-r from-brand/40 via-brand to-brand/40 lg:block"
       />
       <ol
         className={cn(
@@ -46,9 +53,9 @@ export function ProcessSteps({
                 whileInView: { opacity: 1, y: 0 },
                 viewport: { once: true, amount: 0.15 },
                 transition: {
-                  duration: 0.5,
-                  delay: idx * 0.06,
-                  ease: [0.22, 1, 0.36, 1] as const,
+                  duration: 0.45,
+                  delay: idx * 0.07,
+                  ease: EASE,
                 },
               };
 

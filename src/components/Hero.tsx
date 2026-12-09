@@ -47,6 +47,27 @@ const HERO_PROOF_METRICS = [
   { value: "3 Regions", label: "India • UAE • KSA" },
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: EASE },
+  },
+};
+
 export function Hero({
   headline = "Anzney Technovation",
   subtitle = "Innovating the Future with AI",
@@ -57,26 +78,6 @@ export function Hero({
   secondaryCtaHref = "/contact",
 }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
-
-  const leftMotionProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
-      };
-
-  const rightMotionProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-        transition: {
-          duration: 0.5,
-          delay: 0.08,
-          ease: [0.22, 1, 0.36, 1] as const,
-        },
-      };
 
   return (
     <section
@@ -91,21 +92,36 @@ export function Hero({
 
       <div className="container-main relative z-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Brand Copy, CTAs, Proof Metrics & Highlights */}
+          {/* Left Column: Staggered Brand Copy, CTAs, Proof Metrics & Highlights */}
           <motion.div
-            {...leftMotionProps}
+            variants={prefersReducedMotion ? undefined : containerVariants}
+            initial={prefersReducedMotion ? false : "hidden"}
+            animate={prefersReducedMotion ? undefined : "visible"}
             className="flex flex-col items-start gap-4 text-left sm:gap-5 lg:col-span-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-background px-3.5 py-1.5 text-xs font-semibold text-heading shadow-2xs">
-              <span
+            <motion.div
+              variants={prefersReducedMotion ? undefined : itemVariants}
+              className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-background px-3.5 py-1.5 text-xs font-semibold text-heading shadow-2xs"
+            >
+              <motion.span
                 aria-hidden="true"
                 className="size-2 rounded-full bg-brand"
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { scale: [1, 1.35, 1], opacity: [1, 0.55, 1] }
+                }
+                transition={{
+                  duration: 2.4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               />
               <Globe className="size-3.5 text-brand" aria-hidden="true" />
               <span>Trusted Delivery: India &bull; UAE &bull; Saudi Arabia</span>
-            </div>
+            </motion.div>
 
-            <div>
+            <motion.div variants={prefersReducedMotion ? undefined : itemVariants}>
               <h1
                 id="hero-heading"
                 className="font-heading text-3xl font-bold leading-tight text-heading sm:text-4xl lg:text-5xl xl:text-[3.4rem]"
@@ -115,14 +131,20 @@ export function Hero({
               <p className="mt-2 font-heading text-lg font-bold text-brand sm:text-2xl">
                 {subtitle}
               </p>
-            </div>
+            </motion.div>
 
-            <p className="max-w-xl text-base leading-relaxed text-body">
+            <motion.p
+              variants={prefersReducedMotion ? undefined : itemVariants}
+              className="max-w-xl text-base leading-relaxed text-body"
+            >
               {description}
-            </p>
+            </motion.p>
 
             {/* CTA Buttons */}
-            <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+            <motion.div
+              variants={prefersReducedMotion ? undefined : itemVariants}
+              className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            >
               <Link
                 href={primaryCtaHref}
                 className="btn-primary-pill min-h-[48px] w-full sm:w-auto"
@@ -136,10 +158,13 @@ export function Hero({
               >
                 {secondaryCtaLabel}
               </Link>
-            </div>
+            </motion.div>
 
             {/* Compact Proof Metrics */}
-            <div className="grid w-full grid-cols-3 gap-3 border-y border-border/80 py-3.5 sm:max-w-lg">
+            <motion.div
+              variants={prefersReducedMotion ? undefined : itemVariants}
+              className="grid w-full grid-cols-3 gap-3 border-y border-border/80 py-3.5 sm:max-w-lg"
+            >
               {HERO_PROOF_METRICS.map((metric) => (
                 <div key={metric.label} className="min-w-0">
                   <p className="font-heading text-base font-extrabold text-heading sm:text-lg">
@@ -150,16 +175,21 @@ export function Hero({
                   </p>
                 </div>
               ))}
-            </div>
+            </motion.div>
 
             {/* 3 Highlight Badges */}
-            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
+            <motion.div
+              variants={prefersReducedMotion ? undefined : itemVariants}
+              className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3"
+            >
               {HIGHLIGHT_BADGES.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
+                  <motion.div
                     key={item.label}
-                    className="flex min-h-[52px] items-center gap-2.5 rounded-xl border border-border bg-background/95 px-3 py-2.5 shadow-2xs transition-colors hover:border-brand/35"
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    transition={{ duration: 0.2, ease: EASE }}
+                    className="flex min-h-[52px] items-center gap-2.5 rounded-xl border border-border bg-background/95 px-3 py-2.5 shadow-2xs transition-colors hover:border-brand/40"
                   >
                     <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-light text-brand-dark">
                       <Icon className="size-4" aria-hidden="true" />
@@ -172,14 +202,19 @@ export function Hero({
                         {item.sublabel}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Right Column: Layered Modern Tech Showcase */}
-          <motion.div {...rightMotionProps} className="lg:col-span-6">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
+            animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
+            className="lg:col-span-6"
+          >
             <div className="rounded-3xl border border-border bg-background p-3 shadow-xl sm:p-4">
               {/* Sleek window header strip */}
               <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl bg-surface-soft px-3.5 py-2.5">
@@ -202,7 +237,19 @@ export function Hero({
                 </span>
               </div>
 
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-surface-soft">
+              <motion.div
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { y: [0, -4, 0] }
+                }
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-surface-soft"
+              >
                 <Image
                   src="/images/hero-visual.png"
                   alt="Anzney Technovation cloud infrastructure, full-stack code, AI neural network, and digital analytics platform"
@@ -212,7 +259,7 @@ export function Hero({
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="h-full w-full rounded-2xl object-cover"
                 />
-              </div>
+              </motion.div>
 
               {/* Bottom capability & regional alignment bar */}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-dark-surface px-4 py-3 text-white">

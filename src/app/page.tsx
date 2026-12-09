@@ -20,7 +20,7 @@ import { StatsCounter } from "@/components/StatsCounter";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CTABanner } from "@/components/CTABanner";
-import { MotionSection } from "@/components/MotionSection";
+import { MotionItem, MotionSection, MotionStagger } from "@/components/MotionSection";
 import { TechStackShowcase } from "@/components/TechStackShowcase";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -108,11 +108,13 @@ export default function HomePage() {
             description="Ship faster with custom Next.js web platforms, embedded senior developers, automated DevOps infrastructure, and ROI-driven digital marketing."
           />
 
-          <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <MotionStagger className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES_OVERVIEW.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <MotionItem key={service.id} className="h-full">
+                <ServiceCard service={service} />
+              </MotionItem>
             ))}
-          </MotionSection>
+          </MotionStagger>
 
           <div className="mt-8 flex justify-center sm:mt-10">
             <Link
@@ -134,7 +136,7 @@ export default function HomePage() {
         <div className="container-main">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Editorial + PNG Showcase */}
-            <div className="flex flex-col gap-5 lg:col-span-5">
+            <MotionSection className="flex flex-col gap-5 lg:col-span-5">
               <SectionHeading
                 id="why-choose-heading"
                 eyebrow="The Anzney Advantage"
@@ -168,20 +170,22 @@ export default function HomePage() {
                   <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </MotionSection>
 
             {/* Right 2x2 Feature Cards */}
-            <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+            <MotionStagger className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
               {WHY_CHOOSE_US.map((feature, idx) => (
-                <FeatureCard
-                  key={feature.title}
-                  title={feature.title}
-                  description={feature.description}
-                  iconName={feature.iconName}
-                  indexLabel={`0${idx + 1}`}
-                />
+                <MotionItem key={feature.title} className="h-full">
+                  <FeatureCard
+                    title={feature.title}
+                    description={feature.description}
+                    iconName={feature.iconName}
+                    indexLabel={`0${idx + 1}`}
+                    className="h-full"
+                  />
+                </MotionItem>
               ))}
-            </MotionSection>
+            </MotionStagger>
           </div>
         </div>
       </section>
@@ -244,7 +248,9 @@ export default function HomePage() {
             title="What Technology Leaders Say About Working With Us"
             accentWord="Technology Leaders"
           />
-          <TestimonialCarousel />
+          <MotionSection>
+            <TestimonialCarousel />
+          </MotionSection>
         </div>
       </section>
 
@@ -283,9 +289,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-8">
+            <MotionSection className="lg:col-span-8">
               <FAQAccordion items={HOME_FAQS} />
-            </div>
+            </MotionSection>
           </div>
         </div>
       </section>

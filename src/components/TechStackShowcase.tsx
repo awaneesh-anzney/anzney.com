@@ -1,7 +1,12 @@
 "use client";
 
+import * as React from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CloudCog, Code2, Cpu, TrendingUp } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const STACK_CATEGORIES = [
   {
@@ -67,13 +72,25 @@ const STACK_CATEGORIES = [
 ] as const;
 
 export function TechStackShowcase() {
+  const [activeId, setActiveId] = React.useState<string>("web");
+  const prefersReducedMotion = useReducedMotion();
+
+  const activeCategory =
+    STACK_CATEGORIES.find((cat) => cat.id === activeId) ?? STACK_CATEGORIES[0];
+
   return (
     <section
       aria-labelledby="tech-stack-heading"
       className="section-padding border-b border-border bg-background"
     >
       <div className="container-main">
-        <div className="rounded-3xl border border-border bg-surface-soft bg-tech-grid p-5 sm:p-8 lg:p-10">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="rounded-3xl border border-border bg-surface-soft bg-tech-grid p-5 sm:p-8 lg:p-10"
+        >
           <div className="mb-6 flex flex-col items-start justify-between gap-4 lg:mb-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <span className="inline-flex items-center rounded-full border border-brand/20 bg-brand-light px-3.5 py-1 font-heading text-xs font-semibold uppercase tracking-wider text-brand-dark">
@@ -93,48 +110,93 @@ export function TechStackShowcase() {
             </p>
           </div>
 
-          <Tabs defaultValue="web" className="w-full gap-6">
+          <Tabs
+            value={activeId}
+            onValueChange={(val) => setActiveId(String(val))}
+            className="w-full gap-6"
+          >
             <TabsList
               aria-label="Filter technology stack by discipline"
               className="w-full justify-start bg-background sm:w-fit"
             >
               {STACK_CATEGORIES.map((cat) => {
                 const Icon = cat.icon;
+                const isActive = activeId === cat.id;
                 return (
                   <TabsTrigger
                     key={cat.id}
                     value={cat.id}
-                    className="min-h-[44px] flex-1 gap-2 sm:flex-initial"
+                    className={cn(
+                      "relative min-h-[44px] flex-1 gap-2 overflow-hidden bg-transparent data-[active]:bg-transparent data-[active]:shadow-none sm:flex-initial",
+                      isActive ? "text-brand-dark" : "text-body"
+                    )}
                   >
-                    <Icon className="size-4 shrink-0" aria-hidden="true" />
-                    <span>{cat.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId={
+                          prefersReducedMotion ? undefined : "tech-stack-pill"
+                        }
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-xl border border-brand/20 bg-brand-light shadow-2xs"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-2">
+                      <Icon className="size-4 shrink-0" aria-hidden="true" />
+                      <span>{cat.label}</span>
+                    </span>
                   </TabsTrigger>
                 );
               })}
             </TabsList>
 
-            {STACK_CATEGORIES.map((cat) => (
-              <TabsContent key={cat.id} value={cat.id} className="space-y-5">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCategory.id}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, y: 10 }
+                }
+                animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: EASE }}
+                className="space-y-5"
+              >
                 <p className="max-w-prose text-base leading-relaxed text-body">
-                  {cat.summary}
+                  {activeCategory.summary}
                 </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {cat.tools.map((tool) => (
-                    <div
+                  {activeCategory.tools.map((tool, idx) => (
+                    <motion.div
                       key={tool.name}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 10 }
+                      }
+                      animate={
+                        prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                      }
+                      transition={{
+                        duration: 0.25,
+                        delay: prefersReducedMotion ? 0 : idx * 0.03,
+                        ease: EASE,
+                      }}
+                      whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                       className="flex flex-col justify-between gap-1 rounded-2xl border border-border bg-background p-4 transition-colors hover:border-brand/40 sm:p-5"
                     >
                       <p className="font-heading text-base font-bold text-heading">
                         {tool.name}
                       </p>
                       <p className="text-sm text-muted-text">{tool.role}</p>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
-              </TabsContent>
-            ))}
+              </motion.div>
+            </AnimatePresence>
           </Tabs>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ Placeholder `.webp` and `.svg` files are generated under `public/images/` so eve
 
 | Path | Recommended Size | Description |
 | --- | --- | --- |
-| `public/images/logo.png` | `823x480` (PNG) | Primary Anzney Technovation transparent orange logo |
+| `public/images/logo.png` | `823x480` (PNG M) | Primary Anzney Technovation transparent orange logo |
 | `public/images/hero-visual.jpg` | `1200x900` | Isometric AI, cloud & web engineering hero illustration |
 | `public/images/about/story.webp` | `1000x750` | Team collaboration photo in studio/office for About page |
 | `public/images/team/member-1.webp` | `600x720` | Leadership portrait — CEO |

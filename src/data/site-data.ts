@@ -87,7 +87,7 @@ export const SITE_INFO = {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Product", href: "/product" },
+  { label: "Products", href: "/product" },
   { label: "Services", href: "/services" },
 ];
 

@@ -20,6 +20,7 @@ import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CTABanner } from "@/components/CTABanner";
 import { MotionSection } from "@/components/MotionSection";
+import { TechStackShowcase } from "@/components/TechStackShowcase";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Anzney Technovation | AI-First IT & Web Solutions",
@@ -139,22 +140,26 @@ export default function HomePage() {
           />
 
           <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE_US.map((feature) => (
+            {WHY_CHOOSE_US.map((feature, idx) => (
               <FeatureCard
                 key={feature.title}
                 title={feature.title}
                 description={feature.description}
                 iconName={feature.iconName}
+                indexLabel={`0${idx + 1}`}
               />
             ))}
           </MotionSection>
         </div>
       </section>
 
+      {/* Technology Ecosystem */}
+      <TechStackShowcase />
+
       {/* 5. Process / Workflow Steps */}
       <section
         aria-labelledby="process-heading"
-        className="section-padding bg-background"
+        className="section-padding bg-surface-soft"
       >
         <div className="container-main">
           <SectionHeading

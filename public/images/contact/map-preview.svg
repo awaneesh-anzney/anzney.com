@@ -1,0 +1,24 @@
+<svg width="1200" height="600" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anzney Technovation global delivery corridor connecting India, UAE, and Saudi Arabia">
+  <rect width="1200" height="600" fill="#FFFBF5" />
+  <!-- Subtle grid lines -->
+  <path d="M0 150H1200 M0 300H1200 M0 450H1200 M300 0V600 M600 0V600 M900 0V600" stroke="#E2E8F0" stroke-width="1.5" />
+  <!-- Flight/Delivery Corridor Arcs -->
+  <path d="M270 300 C420 170, 520 170, 620 270" stroke="#F97316" stroke-width="3.5" stroke-dasharray="8 8" />
+  <path d="M620 270 C740 190, 840 200, 930 320" stroke="#1E293B" stroke-width="3.5" stroke-dasharray="8 8" />
+  <path d="M270 300 C500 420, 720 420, 930 320" stroke="#F97316" stroke-width="2.5" stroke-opacity="0.45" />
+  <!-- Hub 1: Riyadh (KSA) -->
+  <circle cx="270" cy="300" r="24" fill="#FFEDD5" stroke="#F97316" stroke-width="3" />
+  <circle cx="270" cy="300" r="9" fill="#F97316" />
+  <rect x="195" y="340" width="150" height="44" rx="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+  <text x="270" y="367" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#1E293B">Riyadh (AST)</text>
+  <!-- Hub 2: Dubai (UAE) -->
+  <circle cx="620" cy="270" r="24" fill="#FFEDD5" stroke="#F97316" stroke-width="3" />
+  <circle cx="620" cy="270" r="9" fill="#F97316" />
+  <rect x="545" y="198" width="150" height="44" rx="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+  <text x="620" y="225" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#1E293B">Dubai (GST)</text>
+  <!-- Hub 3: Bengaluru (India) -->
+  <circle cx="930" cy="320" r="26" fill="#1E293B" />
+  <circle cx="930" cy="320" r="10" fill="#F97316" />
+  <rect x="845" y="362" width="170" height="44" rx="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+  <text x="930" y="389" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="700" fill="#1E293B">Bengaluru (IST)</text>
+</svg>

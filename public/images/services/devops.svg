@@ -1,0 +1,37 @@
+<svg width="960" height="640" viewBox="0 0 960 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DevOps CI/CD pipeline and cloud cluster illustration">
+  <rect width="960" height="640" fill="#FFFBF5" />
+  <!-- CI/CD pipeline track -->
+  <line x1="160" y1="220" x2="800" y2="220" stroke="#1E293B" stroke-width="3" stroke-dasharray="8 8" />
+  <!-- Stage 1: Build -->
+  <rect x="110" y="150" width="170" height="140" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+  <circle cx="150" cy="190" r="14" fill="#FFEDD5" stroke="#F97316" stroke-width="2.5" />
+  <path d="M144 190L149 195L157 186" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" />
+  <rect x="136" y="222" width="118" height="12" rx="6" fill="#1E293B" />
+  <rect x="136" y="246" width="84" height="10" rx="5" fill="#CBD5E1" />
+  <!-- Stage 2: Container & Security -->
+  <rect x="395" y="130" width="170" height="180" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+  <rect x="442" y="160" width="76" height="66" rx="12" fill="#FFEDD5" stroke="#F97316" stroke-width="2.5" />
+  <rect x="460" y="178" width="40" height="30" rx="6" fill="#F97316" />
+  <rect x="424" y="246" width="112" height="12" rx="6" fill="#1E293B" />
+  <rect x="440" y="270" width="80" height="10" rx="5" fill="#94A3B8" />
+  <!-- Stage 3: Cloud Cluster -->
+  <rect x="680" y="150" width="170" height="140" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+  <path d="M738 206C728 206 720 198 720 188C720 179 726 172 735 170C739 158 751 150 765 150C782 150 796 163 797 180C805 182 811 189 811 197C811 207 803 215 793 215H738V206Z" fill="#1E293B" />
+  <circle cx="765" cy="184" r="7" fill="#F97316" />
+  <rect x="712" y="232" width="106" height="12" rx="6" fill="#F97316" />
+  <rect x="728" y="254" width="74" height="10" rx="5" fill="#CBD5E1" />
+  <!-- Bottom Observability Panel -->
+  <rect x="190" y="360" width="580" height="170" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+  <rect x="224" y="392" width="130" height="14" rx="7" fill="#1E293B" />
+  <rect x="640" y="388" width="96" height="24" rx="12" fill="#FFEDD5" stroke="#F97316" stroke-width="2" />
+  <!-- Telemetry bars -->
+  <rect x="224" y="456" width="26" height="44" rx="5" fill="#E2E8F0" />
+  <rect x="262" y="440" width="26" height="60" rx="5" fill="#CBD5E1" />
+  <rect x="300" y="426" width="26" height="74" rx="5" fill="#1E293B" />
+  <rect x="338" y="446" width="26" height="54" rx="5" fill="#F97316" />
+  <rect x="376" y="418" width="26" height="82" rx="5" fill="#1E293B" />
+  <rect x="414" y="434" width="26" height="66" rx="5" fill="#F97316" />
+  <path d="M480 482 L530 452 L580 464 L635 426 L695 438 L732 412" stroke="#F97316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="635" cy="426" r="6" fill="#FFFFFF" stroke="#F97316" stroke-width="3" />
+  <circle cx="732" cy="412" r="6" fill="#FFFFFF" stroke="#F97316" stroke-width="3" />
+</svg>

@@ -91,7 +91,7 @@ export function StatsCounter({ items = STATS_ITEMS }: StatsCounterProps) {
       {items.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs sm:p-6"
+          className="rounded-2xl border border-white/10 border-t-2 border-t-brand/80 bg-white/5 p-4 backdrop-blur-xs transition-colors hover:bg-white/[0.08] sm:p-6"
         >
           <p className="font-heading text-2xl font-extrabold text-brand sm:text-3xl lg:text-4xl">
             <AnimatedNumber

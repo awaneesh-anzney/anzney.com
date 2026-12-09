@@ -1,0 +1,28 @@
+<svg width="960" height="640" viewBox="0 0 960 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anzney FlowAI enterprise knowledge copilot UI preview">
+  <rect width="960" height="640" fill="#FFFBF5" />
+  <rect x="90" y="70" width="780" height="500" rx="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+  <!-- Sidebar -->
+  <rect x="90" y="70" width="210" height="500" rx="22" fill="#1E293B" />
+  <rect x="122" y="114" width="130" height="16" rx="8" fill="#F97316" />
+  <rect x="122" y="164" width="146" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.12" />
+  <rect x="122" y="216" width="120" height="12" rx="6" fill="#94A3B8" fill-opacity="0.5" />
+  <rect x="122" y="246" width="136" height="12" rx="6" fill="#94A3B8" fill-opacity="0.5" />
+  <rect x="122" y="276" width="104" height="12" rx="6" fill="#94A3B8" fill-opacity="0.5" />
+  <rect x="122" y="486" width="146" height="44" rx="12" fill="#F97316" />
+  <!-- Copilot Prompt + Cited Answer -->
+  <rect x="336" y="110" width="494" height="68" rx="14" fill="#FFFBF5" stroke="#E2E8F0" stroke-width="2" />
+  <circle cx="372" cy="144" r="14" fill="#FFEDD5" stroke="#F97316" stroke-width="2" />
+  <rect x="404" y="138" width="280" height="12" rx="6" fill="#1E293B" />
+  <rect x="336" y="204" width="494" height="236" rx="16" fill="#FFFFFF" stroke="#F97316" stroke-width="2.5" />
+  <rect x="368" y="234" width="140" height="22" rx="11" fill="#FFEDD5" />
+  <rect x="368" y="276" width="420" height="12" rx="6" fill="#1E293B" />
+  <rect x="368" y="302" width="380" height="12" rx="6" fill="#CBD5E1" />
+  <rect x="368" y="328" width="350" height="12" rx="6" fill="#CBD5E1" />
+  <rect x="368" y="370" width="130" height="38" rx="10" fill="#FFFBF5" stroke="#E2E8F0" stroke-width="2" />
+  <rect x="514" y="370" width="130" height="38" rx="10" fill="#FFFBF5" stroke="#E2E8F0" stroke-width="2" />
+  <rect x="660" y="370" width="130" height="38" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="2" />
+  <!-- Input Bar -->
+  <rect x="336" y="466" width="494" height="64" rx="32" fill="#FFFBF5" stroke="#1E293B" stroke-width="2.5" />
+  <rect x="370" y="492" width="240" height="12" rx="6" fill="#94A3B8" />
+  <circle cx="794" cy="498" r="20" fill="#F97316" />
+</svg>

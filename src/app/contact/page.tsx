@@ -152,8 +152,8 @@ export default function ContactPage() {
             <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-surface-soft sm:aspect-[2/1]">
               {/* Required image: Illustrated or map-style graphic highlighting India, UAE, and Saudi Arabia office hubs (1200x600) */}
               <Image
-                src="/images/contact/map-preview.webp"
-                alt="Map placeholder showing Anzney Technovation client hubs in India, UAE, and Saudi Arabia"
+                src="/images/contact/map-preview.svg"
+                alt="Anzney Technovation regional delivery corridor connecting Riyadh, Dubai, and Bengaluru"
                 width={1200}
                 height={600}
                 loading="lazy"

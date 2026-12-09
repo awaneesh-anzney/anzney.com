@@ -1,0 +1,34 @@
+<svg width="1000" height="750" viewBox="0 0 1000 750" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anzney Technovation engineering studio and global delivery hub">
+  <rect width="1000" height="750" fill="#FFFBF5" />
+  <!-- Architectural Studio Frame -->
+  <rect x="90" y="100" width="820" height="550" rx="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+  <!-- Top Studio Header Bar -->
+  <rect x="140" y="148" width="220" height="18" rx="9" fill="#1E293B" />
+  <rect x="700" y="142" width="160" height="32" rx="16" fill="#FFEDD5" stroke="#F97316" stroke-width="2" />
+  <!-- Left Engineering Monitor -->
+  <rect x="140" y="210" width="420" height="270" rx="18" fill="#1E293B" />
+  <rect x="164" y="236" width="372" height="218" rx="10" fill="#FFFBF5" />
+  <rect x="188" y="262" width="150" height="14" rx="7" fill="#F97316" />
+  <rect x="188" y="292" width="260" height="12" rx="6" fill="#1E293B" />
+  <rect x="188" y="318" width="210" height="12" rx="6" fill="#94A3B8" />
+  <rect x="188" y="354" width="150" height="76" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <rect x="356" y="354" width="156" height="76" rx="12" fill="#FFFFFF" stroke="#F97316" stroke-width="2" />
+  <path d="M210 402 L240 384 L270 392 L310 370" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+  <path d="M380 402 L412 378 L446 390 L488 368" stroke="#F97316" stroke-width="3" stroke-linecap="round" />
+  <!-- Right Regional Delivery Hub Panel -->
+  <rect x="596" y="210" width="264" height="270" rx="18" fill="#FFFBF5" stroke="#1E293B" stroke-width="2.5" />
+  <circle cx="728" cy="296" r="52" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" />
+  <ellipse cx="728" cy="296" rx="24" ry="52" stroke="#94A3B8" stroke-width="2" />
+  <line x1="676" y1="296" x2="780" y2="296" stroke="#94A3B8" stroke-width="2" />
+  <circle cx="708" cy="284" r="7" fill="#F97316" />
+  <circle cx="748" cy="292" r="7" fill="#F97316" />
+  <circle cx="732" cy="316" r="7" fill="#1E293B" />
+  <rect x="636" y="378" width="184" height="14" rx="7" fill="#1E293B" />
+  <rect x="656" y="406" width="144" height="12" rx="6" fill="#F97316" />
+  <!-- Bottom Sprint Bar -->
+  <rect x="140" y="514" width="720" height="86" rx="16" fill="#FFFBF5" stroke="#E2E8F0" stroke-width="2" />
+  <circle cx="192" cy="557" r="20" fill="#FFEDD5" stroke="#F97316" stroke-width="2.5" />
+  <rect x="234" y="544" width="220" height="12" rx="6" fill="#1E293B" />
+  <rect x="234" y="566" width="160" height="10" rx="5" fill="#94A3B8" />
+  <rect x="676" y="539" width="150" height="36" rx="18" fill="#F97316" />
+</svg>

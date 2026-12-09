@@ -24,22 +24,16 @@ Placeholder `.webp` and `.svg` files are generated under `public/images/` so eve
 | --- | --- | --- |
 | `public/images/logo.png` | `823x480` (PNG M) | Primary Anzney Technovation transparent orange logo |
 | `public/images/hero-visual.jpg` | `1200x900` | Isometric AI, cloud & web engineering hero illustration |
-| `public/images/about/story.webp` | `1000x750` | Team collaboration photo in studio/office for About page |
-| `public/images/team/member-1.webp` | `600x720` | Leadership portrait — CEO |
-| `public/images/team/member-2.webp` | `600x720` | Leadership portrait — VP of Engineering & AI |
-| `public/images/team/member-3.webp` | `600x720` | Leadership portrait — Head of Cloud & DevOps |
-| `public/images/team/member-4.webp` | `600x720` | Leadership portrait — Director of Digital Growth |
-| `public/images/services/web-dev.webp` | `960x640` | Web engineering workspace / Next.js application visual |
-| `public/images/services/dedicated-devs.webp` | `960x640` | Dedicated engineering pod pairing session |
-| `public/images/services/devops.webp` | `960x640` | Cloud infrastructure & CI/CD observability dashboard |
-| `public/images/services/digital-marketing.webp` | `960x640` | Growth & technical SEO analytics visual |
-| `public/images/services/ai-solutions.webp` | `960x640` | AI workflow automation / RAG architecture visual |
-| `public/images/services/cloud-architecture.webp` | `960x640` | Cloud modernization & system architecture planning |
-| `public/images/products/product-1.webp` | `960x640` | Anzney FlowAI UI showcase |
-| `public/images/products/product-2.webp` | `960x640` | Anzney PulseOps FinOps/Kubernetes dashboard UI |
-| `public/images/products/product-3.webp` | `960x640` | Anzney LaunchKit GCC bilingual EN/AR RTL storefront UI |
-| `public/images/products/product-4.webp` | `960x640` | Anzney SquadBoard sprint governance portal UI |
-| `public/images/contact/map-preview.webp` | `1200x600` | Regional hub map graphic (or replace with Google Maps embed) |
+| `public/images/about/story.svg` | `1000x750` | Engineering studio & global delivery hub illustration |
+| `public/images/team/member-1.svg` .. `member-4.svg` | `600x720` | Leadership portrait placeholders (replace with real photos) |
+| `public/images/services/web-dev.jpg` | `960x640` | Web engineering UI & API architecture illustration |
+| `public/images/services/dedicated-devs.svg` | `960x640` | Dedicated engineering pod illustration |
+| `public/images/services/devops.svg` | `960x640` | Cloud infrastructure & CI/CD observability illustration |
+| `public/images/services/digital-marketing.jpg` | `960x640` | Growth & technical SEO analytics illustration |
+| `public/images/services/ai-solutions.svg` | `960x640` | AI workflow automation / RAG architecture illustration |
+| `public/images/services/cloud-architecture.svg` | `960x640` | Cloud modernization & microservices illustration |
+| `public/images/products/product-1.svg` .. `product-4.svg` | `960x640` | Product UI preview illustrations |
+| `public/images/contact/map-preview.svg` | `1200x600` | Regional hub corridor graphic (or replace with Google Maps embed) |
 | `public/images/clients/client-1.svg` .. `client-6.svg` | `160x40` (SVG) | Monochrome client logos |
 
 ## Placeholder Content to Replace

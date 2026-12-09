@@ -66,10 +66,10 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-border bg-surface-soft p-2.5 shadow-sm sm:p-3">
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-xl">
-                  {/* Required image: Editorial photo of Anzney Technovation leadership and engineers collaborating in a modern studio (1000x750) */}
+                  {/* Required image: Editorial photo or visual of Anzney Technovation engineering studio (1000x750) */}
                   <Image
-                    src="/images/about/story.webp"
-                    alt="Anzney Technovation engineers collaborating during an architecture review"
+                    src="/images/about/story.svg"
+                    alt="Anzney Technovation engineering studio and global delivery hub"
                     width={1000}
                     height={750}
                     loading="lazy"

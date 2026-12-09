@@ -52,7 +52,7 @@ export function Hero({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="flex min-h-[85svh] w-full items-center overflow-hidden border-b border-border bg-surface-soft py-8 sm:py-10 lg:py-12"
+      className="flex min-h-[85svh] w-full items-center overflow-hidden border-b border-border bg-surface-soft bg-tech-grid py-8 sm:py-10 lg:py-12"
     >
       <div className="container-main">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Check,
@@ -29,15 +30,29 @@ export function ServiceCard({ service }: ServiceCardProps) {
   const Icon = ICON_MAP[service.iconName];
 
   return (
-    <Card className="h-full justify-between">
+    <Card className="group h-full justify-between overflow-hidden">
       <div>
-        <CardHeader className="p-5 sm:p-6">
-          <div className="mb-3 inline-flex size-12 items-center justify-center rounded-xl bg-brand-light text-brand-dark">
-            <Icon className="size-6" aria-hidden="true" />
+        {/* Technology visual header */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-soft">
+          {/* Required image: {service.imageNote} */}
+          <Image
+            src={service.image}
+            alt={service.imageAlt}
+            width={960}
+            height={640}
+            loading="lazy"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <div className="absolute bottom-3 left-3 inline-flex size-10 items-center justify-center rounded-xl border border-border bg-background/95 text-brand-dark shadow-sm backdrop-blur-xs">
+            <Icon className="size-5" aria-hidden="true" />
           </div>
+        </div>
+
+        <CardHeader className="px-5 pt-5 pb-2 sm:px-6 sm:pt-6">
           <CardTitle className="text-lg sm:text-xl">{service.title}</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4 px-5 pb-5 sm:px-6 sm:pb-6">
+        <CardContent className="space-y-4 px-5 pb-4 sm:px-6 sm:pb-5">
           <p className="text-base leading-relaxed text-body">
             {service.shortDescription}
           </p>
@@ -60,7 +75,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
       <CardFooter className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
         <Link
           href={service.href}
-          className="group inline-flex min-h-[44px] items-center gap-1.5 font-heading text-sm font-semibold text-brand-dark transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm font-heading text-sm font-semibold text-brand-dark transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <span>Explore {service.title}</span>
           <ArrowRight

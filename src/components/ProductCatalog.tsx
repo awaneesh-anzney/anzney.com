@@ -23,10 +23,14 @@ export function ProductCatalog({
 }: ProductCatalogProps) {
   return (
     <Tabs defaultValue="all" className="w-full">
-      <div className="mb-10 flex justify-start sm:justify-center">
-        <TabsList aria-label="Filter products by category">
+      <div className="mb-8 flex justify-start sm:mb-10 sm:justify-center">
+        <TabsList aria-label="Filter products by category" className="w-full sm:w-auto">
           {CATEGORIES.map((cat) => (
-            <TabsTrigger key={cat.value} value={cat.value}>
+            <TabsTrigger
+              key={cat.value}
+              value={cat.value}
+              className="min-h-[44px] flex-1 sm:flex-initial"
+            >
               {cat.label}
             </TabsTrigger>
           ))}
@@ -41,13 +45,13 @@ export function ProductCatalog({
 
         return (
           <TabsContent key={cat.value} value={cat.value}>
-            <div className="space-y-10">
+            <div className="space-y-8 sm:space-y-10">
               {filtered.map((product, idx) => (
                 <article
                   key={product.id}
-                  className="brand-card overflow-hidden p-6 sm:p-8 lg:p-10"
+                  className="brand-card overflow-hidden p-5 sm:p-8 lg:p-10"
                 >
-                  <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                  <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
                     <div
                       className={
                         idx % 2 === 1
@@ -55,7 +59,7 @@ export function ProductCatalog({
                           : "lg:col-span-6"
                       }
                     >
-                      <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-border bg-surface-soft">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface-soft">
                         {/* Required image: {product.imageNote} */}
                         <Image
                           src={product.image}
@@ -63,10 +67,10 @@ export function ProductCatalog({
                           width={960}
                           height={640}
                           loading="lazy"
-                          sizes="(max-width: 1024px) 100vw, 540px"
-                          className="h-full w-full object-cover"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 540px"
+                          className="h-full w-full rounded-xl object-cover"
                         />
-                        <div className="absolute top-4 left-4 rounded-full border border-border bg-background/95 px-3.5 py-1 font-heading text-xs font-semibold text-brand-dark shadow-xs">
+                        <div className="absolute top-3 left-3 rounded-full border border-border bg-background/95 px-3 py-1 font-heading text-xs font-semibold text-brand-dark shadow-xs sm:top-4 sm:left-4">
                           {product.categoryLabel}
                         </div>
                       </div>
@@ -82,13 +86,13 @@ export function ProductCatalog({
                       <Badge variant="default" className="mb-3">
                         {product.categoryLabel}
                       </Badge>
-                      <h3 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
+                      <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl lg:text-3xl">
                         {product.name}
                       </h3>
                       <p className="mt-1.5 font-heading text-base font-semibold text-brand-dark">
                         {product.tagline}
                       </p>
-                      <p className="mt-4 text-base leading-relaxed text-body">
+                      <p className="mt-4 max-w-prose text-base leading-relaxed text-body">
                         {product.description}
                       </p>
 
@@ -107,13 +111,13 @@ export function ProductCatalog({
                         ))}
                       </ul>
 
-                      <div className="mt-7">
+                      <div className="mt-7 w-full sm:w-auto">
                         <Link
                           href={product.ctaHref}
-                          className="btn-primary-pill px-6 py-3 text-sm"
+                          className="btn-primary-pill min-h-[48px] w-full sm:w-auto"
                         >
                           <span>{product.ctaLabel}</span>
-                          <ArrowRight className="size-4" aria-hidden="true" />
+                          <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                         </Link>
                       </div>
                     </div>

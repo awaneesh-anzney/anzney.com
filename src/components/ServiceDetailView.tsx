@@ -31,21 +31,26 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
       />
 
       {/* Visual & Key Benefits */}
-      <section aria-labelledby="service-benefits-heading" className="section-padding bg-background">
+      <section
+        aria-labelledby="service-benefits-heading"
+        className="section-padding bg-background"
+      >
         <div className="container-main">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-border bg-surface-soft p-3 shadow-sm">
-                {/* Required image: {service.heroImageNote} */}
-                <Image
-                  src={service.heroImage}
-                  alt={service.heroImageAlt}
-                  width={960}
-                  height={640}
-                  loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 460px"
-                  className="aspect-[3/2] w-full rounded-xl object-cover"
-                />
+              <div className="overflow-hidden rounded-2xl border border-border bg-surface-soft p-2.5 shadow-sm sm:p-3">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-xl">
+                  {/* Required image: {service.heroImageNote} */}
+                  <Image
+                    src={service.heroImage}
+                    alt={service.heroImageAlt}
+                    width={960}
+                    height={640}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 480px"
+                    className="h-full w-full rounded-xl object-cover"
+                  />
+                </div>
               </div>
             </div>
 
@@ -56,9 +61,8 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                 title="Built for Reliability, Speed, and Scale"
                 accentWord="Scale"
                 align="left"
-                className="mb-8"
               />
-              <MotionSection className="grid gap-5 sm:grid-cols-2">
+              <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {service.benefits.map((benefit) => (
                   <FeatureCard
                     key={benefit.title}
@@ -87,7 +91,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
             description="We select battle-tested technologies tailored to your team's long-term maintainability and regional compliance."
           />
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.techStack.map((tech) => (
               <div
                 key={tech.name}
@@ -97,7 +101,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                   className="mt-0.5 size-5 shrink-0 text-brand"
                   aria-hidden="true"
                 />
-                <div>
+                <div className="min-w-0">
                   <p className="font-heading text-base font-bold text-heading">
                     {tech.name}
                   </p>
@@ -112,7 +116,10 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
       </section>
 
       {/* Process */}
-      <section aria-labelledby="service-process-heading" className="section-padding bg-background">
+      <section
+        aria-labelledby="service-process-heading"
+        className="section-padding bg-background"
+      >
         <div className="container-main">
           <SectionHeading
             id="service-process-heading"
@@ -133,17 +140,17 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
           <SectionHeading
             id="service-faq-heading"
             eyebrow="Questions Answered"
-            title={`Frequently Asked Questions`}
+            title="Frequently Asked Questions"
             accentWord="Questions"
           />
           <FAQAccordion items={service.faqs} />
-          <div className="mt-10 text-center">
+          <div className="mt-8 flex justify-center sm:mt-10">
             <Link
               href={`/contact?service=${encodeURIComponent(service.title)}`}
-              className="btn-primary-pill px-7 py-3.5 text-sm sm:text-base"
+              className="btn-primary-pill min-h-[48px] w-full sm:w-auto"
             >
               <span>Request a Tailored Proposal</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </div>

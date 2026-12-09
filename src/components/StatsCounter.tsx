@@ -86,14 +86,14 @@ export function StatsCounter({ items = STATS_ITEMS }: StatsCounterProps) {
   return (
     <div
       ref={containerRef}
-      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-6 lg:grid-cols-4"
     >
       {items.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xs"
+          className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs sm:p-6"
         >
-          <p className="font-heading text-3xl font-extrabold text-brand sm:text-4xl">
+          <p className="font-heading text-2xl font-extrabold text-brand sm:text-3xl lg:text-4xl">
             <AnimatedNumber
               target={stat.value}
               suffix={stat.suffix}
@@ -101,10 +101,10 @@ export function StatsCounter({ items = STATS_ITEMS }: StatsCounterProps) {
               reducedMotion={prefersReducedMotion}
             />
           </p>
-          <p className="mt-2 font-heading text-base font-bold text-white">
+          <p className="mt-2 font-heading text-sm font-bold text-white sm:text-base">
             {stat.label}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-white/70">
+          <p className="mt-1 text-xs leading-relaxed text-white/75 sm:text-sm">
             {stat.detail}
           </p>
         </div>

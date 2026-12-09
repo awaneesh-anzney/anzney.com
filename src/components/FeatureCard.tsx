@@ -43,13 +43,15 @@ export function FeatureCard({
   const Icon = FEATURE_ICONS[iconName];
 
   return (
-    <div className={cn("brand-card flex flex-col gap-4 p-6", className)}>
+    <div className={cn("brand-card flex flex-col gap-4 p-5 sm:p-6", className)}>
       <div className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-light text-brand-dark">
         <Icon className="size-5" aria-hidden="true" />
       </div>
       <div>
-        <h3 className="font-heading text-lg font-bold text-heading">{title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-body">{description}</p>
+        <h3 className="font-heading text-lg font-bold text-heading sm:text-xl">
+          {title}
+        </h3>
+        <p className="mt-2 text-base leading-relaxed text-body">{description}</p>
       </div>
     </div>
   );

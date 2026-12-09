@@ -58,7 +58,7 @@ export default function ServicesPage() {
               <a
                 key={service.id}
                 href={`#${service.slug}`}
-                className="rounded-full border border-border bg-surface-soft px-4 py-1.5 font-heading text-xs font-semibold text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface-soft px-4 py-2 font-heading text-xs font-semibold text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:text-sm"
               >
                 {service.title}
               </a>
@@ -73,16 +73,16 @@ export default function ServicesPage() {
           <h2 id="all-services-heading" className="sr-only">
             Detailed Service Overview
           </h2>
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {SERVICES_OVERVIEW.map((service, idx) => {
               const hasSubpage = service.href.startsWith("/services/");
               return (
                 <article
                   key={service.id}
                   id={service.slug}
-                  className="brand-card scroll-mt-28 overflow-hidden p-6 sm:p-8 lg:p-10"
+                  className="brand-card scroll-mt-24 overflow-hidden p-5 sm:p-8 lg:p-10"
                 >
-                  <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                  <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
                     <div
                       className={
                         idx % 2 === 1
@@ -90,7 +90,7 @@ export default function ServicesPage() {
                           : "lg:col-span-5"
                       }
                     >
-                      <div className="overflow-hidden rounded-2xl border border-border bg-surface-soft">
+                      <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface-soft">
                         {/* Required image: {service.imageNote} */}
                         <Image
                           src={service.image}
@@ -98,8 +98,8 @@ export default function ServicesPage() {
                           width={960}
                           height={640}
                           loading="lazy"
-                          sizes="(max-width: 1024px) 100vw, 450px"
-                          className="aspect-[3/2] w-full object-cover"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 450px"
+                          className="h-full w-full rounded-xl object-cover"
                         />
                       </div>
                     </div>
@@ -114,10 +114,10 @@ export default function ServicesPage() {
                       <Badge variant="default" className="mb-3">
                         0{idx + 1} &middot; Core Capability
                       </Badge>
-                      <h3 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
+                      <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl lg:text-3xl">
                         {service.title}
                       </h3>
-                      <p className="mt-3 text-base leading-relaxed text-body">
+                      <p className="mt-3 max-w-prose text-base leading-relaxed text-body">
                         {service.shortDescription}
                       </p>
 
@@ -136,28 +136,28 @@ export default function ServicesPage() {
                         ))}
                       </ul>
 
-                      <div className="mt-7 flex flex-wrap items-center gap-4">
+                      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                         {hasSubpage ? (
                           <Link
                             href={service.href}
-                            className="btn-primary-pill px-6 py-3 text-sm"
+                            className="btn-primary-pill min-h-[48px] w-full sm:w-auto"
                           >
                             <span>Explore {service.title}</span>
-                            <ArrowRight className="size-4" aria-hidden="true" />
+                            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                           </Link>
                         ) : (
                           <Link
                             href={`/contact?service=${encodeURIComponent(service.title)}`}
-                            className="btn-primary-pill px-6 py-3 text-sm"
+                            className="btn-primary-pill min-h-[48px] w-full sm:w-auto"
                           >
                             <span>Discuss {service.title}</span>
-                            <ArrowRight className="size-4" aria-hidden="true" />
+                            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                           </Link>
                         )}
                         {hasSubpage && (
                           <Link
                             href={`/contact?service=${encodeURIComponent(service.title)}`}
-                            className="font-heading text-sm font-semibold text-heading transition-colors hover:text-brand"
+                            className="inline-flex min-h-[44px] items-center justify-center font-heading text-sm font-semibold text-heading transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
                           >
                             Request a Proposal
                           </Link>

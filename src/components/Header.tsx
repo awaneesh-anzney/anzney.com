@@ -47,13 +47,13 @@ export function Header({
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-200",
+        "sticky top-0 z-50 w-full transition-all duration-200",
         scrolled
-          ? "border-b border-border bg-background/95 shadow-xs backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+          ? "border-b border-border bg-background/90 shadow-xs backdrop-blur-md"
+          : "border-b border-transparent bg-surface-soft/85 backdrop-blur-xs"
       )}
     >
-      <div className="container-main flex h-18 items-center justify-between gap-6 lg:h-20">
+      <div className="container-main flex h-16 items-center justify-between gap-4 lg:h-20">
         {/* Brand logo */}
         <Link
           href="/"
@@ -61,19 +61,19 @@ export function Header({
           aria-label="Anzney Technovation Home"
         >
           <Image
-            src="/images/logo.svg"
+            src="/images/logo.png"
             alt="Anzney Technovation logo"
-            width={196}
-            height={38}
-            priority
-            className="h-9 w-auto"
+            width={823}
+            height={480}
+            sizes="(max-width: 1024px) 140px, 180px"
+            className="h-10 w-auto lg:h-12"
           />
         </Link>
 
-        {/* Desktop navigation */}
+        {/* Desktop navigation (lg and above) */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
@@ -83,7 +83,7 @@ export function Header({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-4 py-2 font-heading text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+                  "inline-flex min-h-[44px] items-center rounded-full px-4 py-2 font-heading text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                   active
                     ? "bg-brand-light text-brand-dark"
                     : "text-heading hover:bg-surface-soft hover:text-brand"
@@ -95,11 +95,11 @@ export function Header({
           })}
         </nav>
 
-        {/* Desktop CTA + Mobile Drawer Trigger */}
+        {/* Desktop CTA + Mobile/Tablet Drawer Trigger */}
         <div className="flex items-center gap-3">
           <Link
             href={ctaHref}
-            className="btn-primary-pill hidden px-5 py-2.5 text-sm md:inline-flex"
+            className="btn-primary-pill hidden px-6 py-2.5 text-sm lg:inline-flex"
           >
             <span>{ctaLabel}</span>
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -107,8 +107,8 @@ export function Header({
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
-              aria-label="Open navigation menu"
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-border bg-background text-heading transition-colors hover:border-brand/40 hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden"
+              aria-label="Open menu"
+              className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-border bg-background text-heading transition-colors hover:border-brand/40 hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
             >
               <Menu className="size-5" aria-hidden="true" />
             </SheetTrigger>
@@ -122,17 +122,18 @@ export function Header({
                     Primary site links and contact call to action
                   </SheetDescription>
                   <Image
-                    src="/images/logo.svg"
+                    src="/images/logo.png"
                     alt="Anzney Technovation logo"
-                    width={175}
-                    height={34}
-                    className="h-8 w-auto"
+                    width={823}
+                    height={480}
+                    sizes="140px"
+                    className="h-10 w-auto"
                   />
                 </SheetHeader>
 
                 <nav
                   aria-label="Mobile navigation"
-                  className="mt-6 flex flex-col gap-1.5"
+                  className="mt-6 flex flex-col gap-2"
                 >
                   {NAV_ITEMS.map((item) => {
                     const active = isActive(item.href);
@@ -144,7 +145,7 @@ export function Header({
                             href={item.href}
                             aria-current={active ? "page" : undefined}
                             className={cn(
-                              "rounded-xl px-4 py-3 font-heading text-base font-semibold transition-colors",
+                              "flex min-h-[44px] w-full items-center rounded-xl px-4 py-3 font-heading text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                               active
                                 ? "bg-brand-light text-brand-dark"
                                 : "text-heading hover:bg-surface-soft hover:text-brand"
@@ -161,13 +162,13 @@ export function Header({
 
               <div className="border-t border-border pt-5">
                 <p className="mb-4 text-xs font-medium text-muted-text">
-                  Serving India • UAE • Saudi Arabia
+                  Serving India &bull; UAE &bull; Saudi Arabia
                 </p>
                 <SheetClose
                   render={
                     <Link
                       href={ctaHref}
-                      className="btn-primary-pill w-full px-5 py-3 text-sm"
+                      className="btn-primary-pill w-full"
                     >
                       <span>{ctaLabel}</span>
                       <ArrowRight className="size-4" aria-hidden="true" />

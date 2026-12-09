@@ -43,32 +43,31 @@ export function PageHero({
     <section
       aria-labelledby="page-hero-title"
       className={cn(
-        "border-b border-border bg-surface-soft pt-28 pb-14 lg:pt-36 lg:pb-20",
+        "border-b border-border bg-surface-soft py-12 sm:py-16 lg:py-20",
         className
       )}
     >
       <div className="container-main">
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-        <div className="max-w-3xl">
-          {badge && (
-            <Badge variant="default" className="mb-4">
-              {badge}
-            </Badge>
-          )}
+        <div className="flex max-w-3xl flex-col items-start gap-4">
+          {badge && <Badge variant="default">{badge}</Badge>}
           <h1
             id="page-hero-title"
-            className="font-heading text-3xl font-extrabold leading-[1.15] text-heading sm:text-5xl"
+            className="font-heading text-3xl font-bold leading-tight text-heading sm:text-4xl lg:text-5xl xl:text-6xl"
           >
             {renderTitle()}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-body sm:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-body">
             {subtitle}
           </p>
           {ctaLabel && (
-            <div className="mt-8">
-              <Link href={ctaHref} className="btn-primary-pill px-7 py-3.5 text-sm sm:text-base">
+            <div className="w-full pt-2 sm:w-auto">
+              <Link
+                href={ctaHref}
+                className="btn-primary-pill min-h-[48px] w-full sm:w-auto"
+              >
                 <span>{ctaLabel}</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
           )}

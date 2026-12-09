@@ -16,12 +16,9 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-border bg-background px-4 py-3 font-heading text-sm font-semibold text-heading shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/40"
+      className="fixed right-4 bottom-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/40 focus-visible:ring-offset-2 sm:right-6 sm:bottom-6 sm:h-14 sm:w-14"
     >
-      <span className="flex size-8 items-center justify-center rounded-full bg-brand text-white">
-        <MessageCircle className="size-4" aria-hidden="true" />
-      </span>
-      <span className="hidden sm:inline">WhatsApp Us</span>
+      <MessageCircle className="size-6 sm:size-7" aria-hidden="true" />
     </a>
   );
 }

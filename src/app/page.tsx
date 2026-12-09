@@ -42,7 +42,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: SITE_INFO.name,
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo.svg`,
+  logo: `${SITE_URL}/images/logo.png`,
   description:
     "Global IT engineering partner providing web development, dedicated developers, DevOps, AI automation, and digital marketing across India, Saudi Arabia, and the UAE.",
   areaServed: ["India", "United Arab Emirates", "Saudi Arabia", "Worldwide"],
@@ -106,19 +106,19 @@ export default function HomePage() {
             description="From custom Next.js platforms and embedded engineering pods to resilient DevOps and conversion-focused marketing."
           />
 
-          <MotionSection className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES_OVERVIEW.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
           </MotionSection>
 
-          <div className="mt-10 text-center">
+          <div className="mt-8 flex justify-center sm:mt-10">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-brand-dark transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm font-heading text-sm font-semibold text-brand-dark transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <span>View detailed capabilities &amp; tech stack</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function HomePage() {
             description="Clients in India, the UAE, and Saudi Arabia rely on us when architectural quality and predictable delivery matter."
           />
 
-          <MotionSection className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <MotionSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE_US.map((feature) => (
               <FeatureCard
                 key={feature.title}
@@ -174,18 +174,18 @@ export default function HomePage() {
         className="section-padding bg-dark-surface text-white"
       >
         <div className="container-main">
-          <div className="mb-10 max-w-2xl">
+          <div className="mb-8 max-w-2xl sm:mb-12">
             <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-heading text-xs font-semibold uppercase tracking-wider text-brand-light">
               Proven Impact
             </span>
             <h2
               id="stats-heading"
-              className="mt-3 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl"
+              className="mt-3 font-heading text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl"
             >
               Measurable Outcomes Across{" "}
               <span className="text-brand">Three Regions</span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-white/75">
+            <p className="mt-3 max-w-prose text-base leading-relaxed text-white/75">
               Consistent delivery metrics backed by senior leadership, automated
               QA, and dedicated regional account support.
             </p>

@@ -29,7 +29,7 @@ const config: Config = {
         heading: ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        container: "1200px",
+        container: "80rem",
       },
       borderRadius: {
         "2xl": "1rem",

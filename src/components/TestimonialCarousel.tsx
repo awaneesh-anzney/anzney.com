@@ -53,15 +53,15 @@ export function TestimonialCarousel({
   return (
     <div className="relative">
       <div className="overflow-hidden" ref={emblaRef}>
-        <div className="-ml-5 flex">
+        <div className="-ml-4 flex sm:-ml-5">
           {items.map((item, idx) => (
             <div
               key={`${item.company}-${idx}`}
-              className="min-w-0 flex-[0_0_100%] pl-5 md:flex-[0_0_50%]"
+              className="min-w-0 flex-[0_0_100%] pl-4 sm:pl-5 lg:flex-[0_0_50%]"
             >
-              <article className="brand-card flex h-full flex-col justify-between p-7">
+              <article className="brand-card flex h-full flex-col justify-between p-5 sm:p-7">
                 <div>
-                  <div className="mb-5 flex items-center justify-between">
+                  <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-light text-brand-dark">
                       <Quote className="size-5" aria-hidden="true" />
                     </span>
@@ -90,8 +90,12 @@ export function TestimonialCarousel({
       </div>
 
       {/* Carousel controls */}
-      <div className="mt-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Testimonial slides">
+      <div className="mt-6 flex items-center justify-between gap-4 sm:mt-8">
+        <div
+          className="flex flex-wrap items-center gap-1"
+          role="tablist"
+          aria-label="Testimonial slides"
+        >
           {scrollSnaps.map((_, idx) => (
             <button
               key={idx}
@@ -100,13 +104,17 @@ export function TestimonialCarousel({
               onClick={() => emblaApi?.scrollTo(idx)}
               aria-label={`Go to slide ${idx + 1}`}
               aria-selected={selectedIndex === idx}
-              className={cn(
-                "h-2.5 cursor-pointer rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
-                selectedIndex === idx
-                  ? "w-7 bg-brand"
-                  : "w-2.5 bg-border hover:bg-muted-text"
-              )}
-            />
+              className="inline-flex min-h-[44px] min-w-[28px] cursor-pointer items-center justify-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
+            >
+              <span
+                className={cn(
+                  "block h-2.5 rounded-full transition-all",
+                  selectedIndex === idx
+                    ? "w-7 bg-brand"
+                    : "w-2.5 bg-border hover:bg-muted-text"
+                )}
+              />
+            </button>
           ))}
         </div>
 
@@ -115,7 +123,7 @@ export function TestimonialCarousel({
             type="button"
             onClick={() => emblaApi?.scrollPrev()}
             aria-label="Previous testimonial"
-            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-border bg-background text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
@@ -123,7 +131,7 @@ export function TestimonialCarousel({
             type="button"
             onClick={() => emblaApi?.scrollNext()}
             aria-label="Next testimonial"
-            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-border bg-background text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>

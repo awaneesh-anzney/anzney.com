@@ -36,7 +36,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-12 flex flex-col gap-3",
+        "mb-8 flex flex-col gap-3 sm:mb-12",
         align === "center"
           ? "mx-auto max-w-2xl items-center text-center"
           : "max-w-2xl items-start text-left",
@@ -50,12 +50,12 @@ export function SectionHeading({
       )}
       <h2
         id={id}
-        className="font-heading text-3xl font-bold leading-tight text-heading sm:text-4xl"
+        className="font-heading text-2xl font-bold leading-tight text-heading sm:text-3xl lg:text-4xl"
       >
         {renderTitle()}
       </h2>
       {description && (
-        <p className="text-base leading-relaxed text-body sm:text-lg">
+        <p className="max-w-prose text-base leading-relaxed text-body">
           {description}
         </p>
       )}

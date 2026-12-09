@@ -88,7 +88,6 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
   }, [queryService, setValue]);
 
   const onSubmit = async (values: ContactFormValues) => {
-    // Simulated submission delay; wire to your API route or CRM webhook in production
     await new Promise((resolve) => setTimeout(resolve, 600));
     setSubmittedData(values);
     setSubmitted(true);
@@ -100,15 +99,15 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
       <div
         role="status"
         aria-live="polite"
-        className="brand-card flex flex-col items-start gap-4 p-8 sm:p-10"
+        className="brand-card flex flex-col items-start gap-4 p-6 sm:p-8 lg:p-10"
       >
         <div className="inline-flex size-12 items-center justify-center rounded-full bg-brand-light text-brand-dark">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </div>
-        <h3 className="font-heading text-2xl font-bold text-heading">
+        <h3 className="font-heading text-xl font-bold text-heading sm:text-2xl">
           Thank you, {submittedData.name}
         </h3>
-        <p className="text-base leading-relaxed text-body">
+        <p className="break-words text-base leading-relaxed text-body">
           We have received your inquiry regarding{" "}
           <span className="font-semibold text-heading">
             {submittedData.service}
@@ -118,7 +117,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
             {submittedData.company}
           </span>
           . A solution architect from our team will respond to{" "}
-          <span className="font-semibold text-heading">
+          <span className="break-all font-semibold text-heading">
             {submittedData.email}
           </span>{" "}
           within one business day.
@@ -126,7 +125,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-border px-5 py-2.5 font-heading text-sm font-semibold text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-border px-6 py-3 font-heading text-sm font-semibold text-heading transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:w-auto"
         >
           Send Another Inquiry
         </button>
@@ -138,9 +137,9 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="brand-card space-y-5 p-6 sm:p-8 lg:p-10"
+      className="brand-card space-y-5 p-5 sm:p-8 lg:p-10"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="contact-name"
@@ -151,6 +150,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
           <Input
             id="contact-name"
             placeholder="Your full name"
+            className="min-h-[44px]"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
             {...register("name")}
@@ -176,6 +176,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
             id="contact-email"
             type="email"
             placeholder="name@company.com"
+            className="min-h-[44px]"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
             {...register("email")}
@@ -191,7 +192,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="contact-phone"
@@ -203,6 +204,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
             id="contact-phone"
             type="tel"
             placeholder="+971 / +966 / +91 ..."
+            className="min-h-[44px]"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "contact-phone-error" : undefined}
             {...register("phone")}
@@ -227,6 +229,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
           <Input
             id="contact-company"
             placeholder="Your organization"
+            className="min-h-[44px]"
             aria-invalid={Boolean(errors.company)}
             aria-describedby={
               errors.company ? "contact-company-error" : undefined
@@ -258,7 +261,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
             errors.service ? "contact-service-error" : undefined
           }
           className={cn(
-            "flex h-11 w-full rounded-xl border border-border bg-background px-4 py-2 text-sm text-heading transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/20"
+            "flex min-h-[44px] w-full rounded-xl border border-border bg-background px-4 py-2 text-sm text-heading transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/20"
           )}
           {...register("service")}
         >
@@ -308,7 +311,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-primary-pill w-full cursor-pointer px-8 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-base"
+          className="btn-primary-pill min-h-[48px] w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -318,7 +321,7 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
           ) : (
             <>
               <span>Submit Inquiry</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </>
           )}
         </button>

@@ -32,59 +32,61 @@ export default function PrivacyPolicyPage() {
       />
 
       <section className="section-padding bg-background">
-        <div className="container-main max-w-4xl space-y-8 text-base leading-relaxed text-body">
-          <div className="space-y-3">
-            <h2 className="font-heading text-2xl font-bold text-heading">
-              1. Information We Collect
-            </h2>
-            <p>
-              When you submit a consultation request or contact form on{" "}
-              {SITE_INFO.name}, we collect the details you voluntarily provide—such
-              as your name, work email, phone number, company name, selected
-              service, and project summary.
-            </p>
-          </div>
+        <div className="container-main">
+          <div className="max-w-prose space-y-8 text-base leading-relaxed text-body">
+            <div className="space-y-3">
+              <h2 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
+                1. Information We Collect
+              </h2>
+              <p>
+                When you submit a consultation request or contact form on{" "}
+                {SITE_INFO.name}, we collect the details you voluntarily provide—such
+                as your name, work email, phone number, company name, selected
+                service, and project summary.
+              </p>
+            </div>
 
-          <div className="space-y-3">
-            <h2 className="font-heading text-2xl font-bold text-heading">
-              2. How We Use Your Information
-            </h2>
-            <p>
-              We use submitted information strictly to evaluate project scope,
-              schedule technical discovery calls, prepare service proposals, and
-              communicate regarding ongoing engagements. We never sell or rent
-              client data to third parties.
-            </p>
-          </div>
+            <div className="space-y-3">
+              <h2 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
+                2. How We Use Your Information
+              </h2>
+              <p>
+                We use submitted information strictly to evaluate project scope,
+                schedule technical discovery calls, prepare service proposals, and
+                communicate regarding ongoing engagements. We never sell or rent
+                client data to third parties.
+              </p>
+            </div>
 
-          <div className="space-y-3">
-            <h2 className="font-heading text-2xl font-bold text-heading">
-              3. Data Security &amp; Regional Compliance
-            </h2>
-            <p>
-              Because we serve organizations across India, the UAE, Saudi Arabia,
-              and global regions, we apply least-privilege access controls,
-              encrypted transport (TLS), and NDA-backed confidentiality across
-              all client communications and codebases.
-            </p>
-          </div>
+            <div className="space-y-3">
+              <h2 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
+                3. Data Security &amp; Regional Compliance
+              </h2>
+              <p>
+                Because we serve organizations across India, the UAE, Saudi Arabia,
+                and global regions, we apply least-privilege access controls,
+                encrypted transport (TLS), and NDA-backed confidentiality across
+                all client communications and codebases.
+              </p>
+            </div>
 
-          <div className="space-y-3">
-            <h2 className="font-heading text-2xl font-bold text-heading">
-              4. Contact for Privacy Requests
-            </h2>
-            <p>
-              To request access, correction, or deletion of your inquiry data,
-              please contact our team at{" "}
-              <span className="font-semibold text-heading">
-                {SITE_INFO.email}
-              </span>{" "}
-              or call{" "}
-              <span className="font-semibold text-heading">
-                {SITE_INFO.phone}
-              </span>
-              .
-            </p>
+            <div className="space-y-3">
+              <h2 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
+                4. Contact for Privacy Requests
+              </h2>
+              <p className="break-words">
+                To request access, correction, or deletion of your inquiry data,
+                please contact our team at{" "}
+                <span className="break-all font-semibold text-heading">
+                  {SITE_INFO.email}
+                </span>{" "}
+                or call{" "}
+                <span className="font-semibold text-heading">
+                  {SITE_INFO.phone}
+                </span>
+                .
+              </p>
+            </div>
           </div>
         </div>
       </section>

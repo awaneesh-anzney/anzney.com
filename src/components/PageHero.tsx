@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Breadcrumbs, type BreadcrumbItem } from "@/components/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +8,6 @@ interface PageHeroProps {
   accentWord?: string;
   subtitle: string;
   badge?: string;
-  breadcrumbs?: BreadcrumbItem[];
   ctaLabel?: string;
   ctaHref?: string;
   className?: string;
@@ -20,7 +18,6 @@ export function PageHero({
   accentWord,
   subtitle,
   badge,
-  breadcrumbs,
   ctaLabel,
   ctaHref = "/contact",
   className,
@@ -43,17 +40,16 @@ export function PageHero({
     <section
       aria-labelledby="page-hero-title"
       className={cn(
-        "border-b border-border bg-surface-soft py-12 sm:py-16 lg:py-20",
+        "border-b border-border bg-surface-soft py-8 sm:py-10 lg:py-12",
         className
       )}
     >
       <div className="container-main">
-        {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-        <div className="flex max-w-3xl flex-col items-start gap-4">
+        <div className="flex max-w-3xl flex-col items-start gap-3">
           {badge && <Badge variant="default">{badge}</Badge>}
           <h1
             id="page-hero-title"
-            className="font-heading text-3xl font-bold leading-tight text-heading sm:text-4xl lg:text-5xl xl:text-6xl"
+            className="font-heading text-3xl font-bold leading-tight text-heading sm:text-4xl lg:text-5xl"
           >
             {renderTitle()}
           </h1>
@@ -61,7 +57,7 @@ export function PageHero({
             {subtitle}
           </p>
           {ctaLabel && (
-            <div className="w-full pt-2 sm:w-auto">
+            <div className="w-full pt-1 sm:w-auto">
               <Link
                 href={ctaHref}
                 className="btn-primary-pill min-h-[48px] w-full sm:w-auto"

@@ -36,10 +36,6 @@ export default function ContactPage() {
         title="Start a Conversation With Our Engineering Team"
         accentWord="Engineering Team"
         subtitle="Share your goals, timeline, and target market. A senior solution architect will follow up within one business day across IST, GST, or AST hours."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Contact" },
-        ]}
       />
 
       <section aria-labelledby="contact-form-heading" className="section-padding bg-background">

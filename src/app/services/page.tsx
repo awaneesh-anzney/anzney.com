@@ -40,10 +40,6 @@ export default function ServicesPage() {
         title="Full-Lifecycle Engineering, Cloud & Growth Services"
         accentWord="Growth"
         subtitle="Whether you need a high-converting web platform, a dedicated squad of senior developers, automated DevOps pipelines, or ROI-focused digital marketing, we deliver with clarity."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services" },
-        ]}
         ctaLabel="Get a Custom Quote"
       />
 

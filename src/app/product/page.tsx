@@ -34,10 +34,6 @@ export default function ProductPage() {
         title="Software Accelerators & AI Platforms Built for Enterprise Speed"
         accentWord="Enterprise Speed"
         subtitle="Deploy production-tested modules—from private enterprise AI copilots to Kubernetes FinOps and bilingual GCC storefronts—customized to your stack."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Product" },
-        ]}
         ctaLabel="Request a Live Walkthrough"
       />
 

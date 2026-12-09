@@ -25,10 +25,6 @@ export default function PrivacyPolicyPage() {
         badge="Legal"
         title="Privacy Policy"
         subtitle="Last updated: December 9, 2026. This policy explains how Anzney Technovation handles inquiry data, analytics, and security safeguards."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Privacy Policy" },
-        ]}
       />
 
       <section className="section-padding bg-background">

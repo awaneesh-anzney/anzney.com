@@ -21,7 +21,7 @@ export function CTABanner({
   return (
     <section aria-labelledby="cta-banner-heading" className="section-padding">
       <div className="container-main">
-        <div className="relative overflow-hidden rounded-2xl bg-dark-surface p-6 text-white shadow-xl sm:rounded-3xl sm:p-10 lg:p-14">
+        <div className="relative overflow-hidden rounded-2xl bg-dark-surface p-6 text-white shadow-xl sm:rounded-3xl sm:p-8 lg:p-10">
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center lg:gap-10">
             <div className="max-w-2xl">
               <p className="font-heading text-xs font-semibold uppercase tracking-widest text-brand">

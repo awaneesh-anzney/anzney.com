@@ -36,7 +36,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-8 flex flex-col gap-3 sm:mb-12",
+        "mb-6 flex flex-col gap-2.5 sm:mb-8",
         align === "center"
           ? "mx-auto max-w-2xl items-center text-center"
           : "max-w-2xl items-start text-left",

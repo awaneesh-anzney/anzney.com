@@ -56,10 +56,6 @@ export default function AboutPage() {
         title="Engineering Digital Foundations That Last"
         accentWord="Last"
         subtitle="Anzney Technovation unites senior software architects, cloud engineers, and growth strategists to help businesses across India, the UAE, Saudi Arabia, and global markets modernize with confidence."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "About" },
-        ]}
         ctaLabel="Work With Our Team"
       />
 

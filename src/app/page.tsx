@@ -62,7 +62,7 @@ const localBusinessSchema = {
   "@type": "ProfessionalService",
   name: SITE_INFO.name,
   url: SITE_URL,
-  image: `${SITE_URL}/images/hero.webp`,
+  image: `${SITE_URL}/images/hero-visual.jpg`,
   telephone: SITE_INFO.phone,
   email: SITE_INFO.email,
   priceRange: "$$$",

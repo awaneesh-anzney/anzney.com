@@ -31,7 +31,7 @@ export function ClientLogos({
   return (
     <section
       aria-labelledby="trusted-clients-heading"
-      className="border-b border-border bg-background py-10 sm:py-12"
+      className="border-b border-border bg-background py-6 sm:py-8"
     >
       <div className="container-main">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">

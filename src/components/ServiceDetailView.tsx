@@ -21,11 +21,6 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
         badge={service.badge}
         title={service.heroTitle}
         subtitle={service.heroSubtitle}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: service.title },
-        ]}
         ctaLabel={`Discuss ${service.title}`}
         ctaHref={`/contact?service=${encodeURIComponent(service.title)}`}
       />

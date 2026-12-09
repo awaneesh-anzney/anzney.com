@@ -25,10 +25,6 @@ export default function TermsPage() {
         badge="Legal"
         title="Terms of Service"
         subtitle="Last updated: December 9, 2026. Guidelines governing use of the Anzney Technovation website and consultation inquiries."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Terms" },
-        ]}
       />
 
       <section className="section-padding bg-background">
